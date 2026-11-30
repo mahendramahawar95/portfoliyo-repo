@@ -107,7 +107,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
         </span>
       </div>
 
-      <p className="px-[1.45rem] pb-6 pt-4 text-small leading-relaxed text-foreground/80">
+      <p className="px-[1.45rem] pb-6 pt-4 text-md leading-relaxed text-foreground/80">
         {item.quote}
       </p>
 

@@ -203,7 +203,7 @@ export function CarouselPrevious({
       )}
       {...props}
     >
-      <ChevronLeft size={16} className="rtl:-scale-x-100" />
+      <ChevronLeft size={18} className="rtl:-scale-x-100" />
     </button>
   );
 }
@@ -229,7 +229,7 @@ export function CarouselNext({
       )}
       {...props}
     >
-      <ChevronRight size={16} className="rtl:-scale-x-100" />
+      <ChevronRight size={18} className="rtl:-scale-x-100" />
     </button>
   );
 }

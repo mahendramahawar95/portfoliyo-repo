@@ -35,8 +35,8 @@ export const navigation: NavItem[] = [
     ],
   },
   {
-    label: "Solutions",
-    href: "/solutions",
+    label: "ai@fullstackdev",
+    href: "/ai-fullstack-dev",
     children: [
       { label: "E-commerce Platforms", href: "/solutions/e-commerce" },
       { label: "Healthcare Software", href: "/solutions/healthcare" },
@@ -50,8 +50,8 @@ export const navigation: NavItem[] = [
     ],
   },
    {
-    label: "Work",
-    href: "/work",
+    label: "About us",
+    href: "/about",
     children: [
       { label: "Case Studies", href: "/work/case-studies" },
       { label: "Portfolio", href: "/work/portfolio" },
@@ -60,7 +60,7 @@ export const navigation: NavItem[] = [
     ],
   },
   {
-    label: "Technologies",
+    label: "Templates",
     href: "/technologies",
     children: [
       { label: "React & Next.js", href: "/technologies/react-nextjs" },
@@ -73,8 +73,8 @@ export const navigation: NavItem[] = [
   },
  
   {
-    label: "Process",
-    href: "/process",
+    label: "Career",
+    href: "/career",
     children: [
       { label: "How We Work", href: "/process/how-we-work" },
       { label: "Engagement Models", href: "/process/engagement-models" },
@@ -82,27 +82,27 @@ export const navigation: NavItem[] = [
       { label: "Support & Maintenance", href: "/process/support" },
     ],
   },
-  {
-    label: "Company",
-    href: "/about",
-    children: [
-      { label: "About Us", href: "/about/company" },
-      { label: "Our Story", href: "/about/our-story" },
-      { label: "Team", href: "/about/team" },
-      { label: "Careers", href: "/about/careers" },
-    ],
-  },
-  {
-    label: "Resources",
-    href: "/resources",
-    children: [
-      { label: "Blog", href: "/resources/blog" },
-      {
-        label: "Engineering Insights",
-        href: "/resources/engineering-insights",
-      },
-      { label: "Guides & Whitepapers", href: "/resources/guides" },
-      { label: "FAQ", href: "/resources/faq" },
-    ],
-  },
+  // {
+  //   label: "Company",
+  //   href: "/about",
+  //   children: [
+  //     { label: "About Us", href: "/about/company" },
+  //     { label: "Our Story", href: "/about/our-story" },
+  //     { label: "Team", href: "/about/team" },
+  //     { label: "Careers", href: "/about/careers" },
+  //   ],
+  // },
+  // {
+  //   label: "Resources",
+  //   href: "/resources",
+  //   children: [
+  //     { label: "Blog", href: "/resources/blog" },
+  //     {
+  //       label: "Engineering Insights",
+  //       href: "/resources/engineering-insights",
+  //     },
+  //     { label: "Guides & Whitepapers", href: "/resources/guides" },
+  //     { label: "FAQ", href: "/resources/faq" },
+  //   ],
+  // },
 ];

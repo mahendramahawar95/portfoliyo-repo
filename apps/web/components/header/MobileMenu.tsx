@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { navigation } from "./navigation";
+import { Cross, Menu, X } from "lucide-react";
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -10,11 +11,11 @@ export default function MobileMenu() {
   return (
     <>
       <button
-        className="block xl:hidden h-11.5 w-11.5 cursor-pointer rounded-sm border-0 bg-primary text-white"
+        className="xl:hidden h-11.5 w-11.5 cursor-pointer flex justify-center items-center rounded-sm border-0 bg-primary text-white"
         onClick={() => setOpen(true)}
         aria-label="Open Menu"
       >
-        ☰
+        <Menu/>
       </button>
 
       {open && (
@@ -24,15 +25,15 @@ export default function MobileMenu() {
             onClick={() => setOpen(false)}
           />
 
-          <aside className="fixed top-0 right-0 w-80 max-w-full h-screen p-6 bg-white">
-            <div className="flex justify-between items-center mb-6">
+          <aside className="fixed animate-fade-in-right top-0 right-0 w-80 max-w-full h-screen p-6 bg-white">
+            <div className="flex justify-between items-center pb-6 border-b border-border">
               <h3>Menu</h3>
 
               <button
                 className="border-0 bg-transparent"
                 onClick={() => setOpen(false)}
               >
-                ✕
+                <X/>
               </button>
             </div>
 
@@ -51,6 +52,7 @@ export default function MobileMenu() {
             </ul>
 
             <Link
+            onClick={() => setOpen(false)}
               href="/contact"
               className="flex mt-6 w-full justify-center height-12 text-center py-3 bg-primary text-white "
             >

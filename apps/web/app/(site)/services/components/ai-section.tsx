@@ -45,7 +45,7 @@ const defaultCapabilities: AiCapability[] = [
 const defaultActions = (
   <>
     <Button variant="primary" className="text-background sm:w-fit w-full">
-     Explore AI @ Apoxeo
+     Explore AI @ FullstackDev
       <ArrowRight className="size-icon" aria-hidden="true" />
     </Button>
     <Button variant="primary" className="text-background sm:w-fit w-full">
