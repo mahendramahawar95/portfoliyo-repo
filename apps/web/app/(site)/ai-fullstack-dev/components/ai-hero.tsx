@@ -1,6 +1,5 @@
 // apps/web/components/sections/ai-hero.tsx
 import type { CSSProperties, ReactNode } from "react";
-import Link from "next/link";
 import { Button } from "@repo/ui";
 import { cn } from "@repo/ui/lib/cn";
 import AiOrbitSection from "../../../../components/shared/ai-section/ai-orbit";
@@ -67,12 +66,6 @@ export function AiHero({
   brandName = "Fullstackdev",
   title = "Your AI operating layer for products, operations, and engineering.",
   lead = "We design and deploy practical AI systems that improve execution speed without sacrificing control, quality, or team clarity.",
-  primaryCta = (
-    <Button variant="primary" className="text-background">
-      Explore capabilities
-    </Button>
-  ),
-  secondaryLink = { label: "Talk to an engineer", href: "/contact" },
   capabilities = defaultCapabilities,
   className,
 }: AiHeroProps) {
@@ -90,8 +83,8 @@ export function AiHero({
             {/* Copy */}
             <div>
               <SectionHeading
-                badgeSecond={true}     
-                badge={badge} 
+                badgeSecond={true}
+                badge={badge}
                 className="mb-lg!"
                 descClass="text-h3 text-white"
                 headingClass="text-display"
@@ -119,18 +112,20 @@ export function AiHero({
                 {lead}
               </p>
 
-             <div className="flex flex-wrap items-center gap-sm">
-              <Button variant={"primary"} className="text-background  w-full sm:w-fit">
-                Explore capabilities
-                <ArrowRight className="size-icon" aria-hidden="true" />
-              </Button>
-              <a className="flex gap-2 w-full sm:w-fit "  href="/coontact">
-                Talk to an engineer
-                <ArrowRight className="size-icon" aria-hidden="true" />
-              </a>
+              <div className="flex flex-wrap items-center gap-sm">
+                <Button
+                  variant={"primary"}
+                  className="text-background  w-full sm:w-fit"
+                >
+                  Explore capabilities
+                  <ArrowRight className="size-icon" aria-hidden="true" />
+                </Button>
+                <a className="flex gap-2 w-full sm:w-fit " href="/coontact">
+                  Talk to an engineer
+                  <ArrowRight className="size-icon" aria-hidden="true" />
+                </a>
+              </div>
             </div>
-
-</div>
             {/* Visual */}
             <AiOrbitSection className="max-w-110" />
           </div>
@@ -140,15 +135,13 @@ export function AiHero({
             dir="ltr"
             aria-label="Capability strip"
             className="mt-xl overflow-hidden border-y border-white/10 py-4 mask-[linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]"
-          >
-            
-          </div>
+          ></div>
         </div>
       </div>
       <div className="flex w-max bg-secondary/10 animate-marquee hover:[animation-play-state:paused] py-4">
-              <TickerGroup items={tickerItems} />
-              <TickerGroup items={tickerItems} hidden />
-            </div>
+        <TickerGroup items={tickerItems} />
+        <TickerGroup items={tickerItems} hidden />
+      </div>
     </Section>
   );
 }

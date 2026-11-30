@@ -99,9 +99,10 @@ export function CareersBanner({
   badge = "Careers at FullstackDev",
   heading = (
     <>
-      Join Us in Building{""}<br/>
-      <span className="font-bold italic text-trust-blue"> Smarter </span>  Digital
-      Experiences
+      Join Us in Building{""}
+      <br />
+      <span className="font-bold italic text-trust-blue"> Smarter </span>{" "}
+      Digital Experiences
     </>
   ),
   lead = "We create high-impact digital products - and we are growing a team that thrives on learning, collaboration, and building what matters, with a focus on quality, ownership, and continuous growth.",
@@ -112,7 +113,10 @@ export function CareersBanner({
   className,
 }: CareersBannerProps) {
   return (
-    <Section aria-label={badge} className={cn("relative py-2xl lg:py-0", className)}>
+    <Section
+      aria-label={badge}
+      className={cn("relative py-2xl lg:py-0", className)}
+    >
       <div className="container">
         <div className="grid items-center lg:grid-cols-2">
           {/* Copy */}

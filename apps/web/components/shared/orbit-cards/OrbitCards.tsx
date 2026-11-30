@@ -1,4 +1,3 @@
-
 import React from "react";
 import "./orbit-cards.css";
 
@@ -83,30 +82,29 @@ export function OrbitCards({
         {/* Orbit rings */}
         <div className="orbit-ring orbit-ring--outer" />
         <div className="orbit-ring orbit-ring--inner" />
-          <span className="orbit-dot" aria-hidden="true"></span>
+        <span className="orbit-dot" aria-hidden="true"></span>
 
         {/* Central circle */}
+        <div className="absolute left-1/2 top-[50%] z-5 grid size-orbit-center -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/95 bg-orbit-center shadow-orbit-center ring-10 ring-white/25 backdrop-blur-[7px]">
+          {/* Soft glow behind the circle */}
           <div
-      className="absolute left-1/2 top-[50%] z-5 grid size-orbit-center -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/95 bg-orbit-center shadow-orbit-center ring-10 ring-white/25 backdrop-blur-[7px]">
-      {/* Soft glow behind the circle */}
-      <div
-        aria-hidden="true"
-        className="absolute -inset-7.5 -z-1 rounded-full bg-radial-[circle] from-trust-blue/18 to-transparent to-69%"
-      />
+            aria-hidden="true"
+            className="absolute -inset-7.5 -z-1 rounded-full bg-radial-[circle] from-trust-blue/18 to-transparent to-69%"
+          />
 
-      <div className="relative text-center">
-        <span
-          aria-hidden="true"
-          className="mx-auto mb-3 block size-2.5 rounded-full bg-white shadow-orbit-dot"
-        />
-        <h2 className="text-body-lg font-extrabold leading-none tracking-wide text-primary-dark">
-          {centerTitle}
-        </h2>
-        <p className="mt-1.5 text-kicker font-bold tracking-kicker text-trust-blue-dark">
-          {centerSubtitle}
-        </p>
-      </div>
-    </div>
+          <div className="relative text-center">
+            <span
+              aria-hidden="true"
+              className="mx-auto mb-3 block size-2.5 rounded-full bg-white shadow-orbit-dot"
+            />
+            <h2 className="text-body-lg font-extrabold leading-none tracking-wide text-primary-dark">
+              {centerTitle}
+            </h2>
+            <p className="mt-1.5 text-kicker font-bold tracking-kicker text-trust-blue-dark">
+              {centerSubtitle}
+            </p>
+          </div>
+        </div>
         {/* <div className="orbit-center">
           <div className="orbit-center__glow" />
 
@@ -133,20 +131,14 @@ export function OrbitCards({
           >
             <article className="orbit-card ">
               {card.label && (
-                <span className="orbit-card__label">
-                  {card.label}
-                </span>
+                <span className="orbit-card__label">{card.label}</span>
               )}
 
-              <div className="orbit-card__icon">
-                {card.icon}
-              </div>
+              <div className="orbit-card__icon">{card.icon}</div>
 
               <div className="orbit-card__info">
                 <h3>{card.title}</h3>
-                {card.description && (
-                  <p>{card.description}</p>
-                )}
+                {card.description && <p>{card.description}</p>}
               </div>
             </article>
           </div>

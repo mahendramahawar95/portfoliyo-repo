@@ -36,7 +36,7 @@ export function ImpactDelivery({ stats = defaultStats }: ImpactDeliveryProps) {
       <div className="container">
         <div className="text-center">
           <SectionHeading
-           badge="Impact & Delivery"
+            badge="Impact & Delivery"
             align="center"
             descClass="max-w-200"
             heading="We build products that matter"

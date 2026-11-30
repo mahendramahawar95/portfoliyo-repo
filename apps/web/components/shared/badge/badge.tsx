@@ -18,7 +18,7 @@ export function Badge({ className = "", text, ...props }: BadgeProps) {
     >
       <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
       <span className="text-xs font-medium uppercase tracking-widest text-muted">
-       {text}
+        {text}
       </span>
     </span>
   );

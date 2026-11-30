@@ -121,7 +121,7 @@ function position(index: number, total: number, offset = 0): CSSProperties {
   };
 }
 
-function OrbitCard({ item, reverse }: { item: OrbitItem; reverse?: boolean }) {
+function OrbitCard({ item }: { item: OrbitItem; reverse?: boolean }) {
   const tone = tones[item.tone ?? "blue"];
   const Tag = item.href ? "a" : "div";
 

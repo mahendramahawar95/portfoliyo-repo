@@ -116,8 +116,7 @@ export const aiCapabilities: AiCapability[] = [
       "Legacy codebases that need test coverage",
       "Products with frequent releases",
     ],
-    outcome:
-      "Shorter delivery cycles without trading away quality or control.",
+    outcome: "Shorter delivery cycles without trading away quality or control.",
   },
   {
     id: "generative-ai",

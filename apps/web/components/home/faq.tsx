@@ -6,7 +6,6 @@ import { SectionHeading } from "../shared/section-heading/section-heading";
 import { ArrowRight } from "lucide-react";
 import { Section } from "../shared/section/section";
 
-
 interface FaqItem {
   question: string;
   answer: string;
@@ -49,14 +48,12 @@ export function Faq({ items = defaultFaqs }: { items?: FaqItem[] }) {
     <Section className="">
       <div className="container">
         <div className="text-center">
-
           <SectionHeading
             badge="Faq"
             align="center"
             heading="Questions we hear often"
             description="Straight answers on how we partner, build, and ship - so you know what working with Fullstack looks like."
             headingClass="max-w-[738px]"
-         
           />
         </div>
         <div className="">

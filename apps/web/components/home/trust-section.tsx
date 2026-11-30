@@ -34,21 +34,20 @@ export function TrustSection() {
   return (
     <Section id="testimonial" className="overflow-hidden">
       <div className="container">
-          <SectionHeading
+        <SectionHeading
           flexRow={true}
-            badge="How we deliver"
-            className="border-b pb-lg!"
-            heading={
-              <>
-                Engineering that holds <br/> up when the business{" "}
-                <span className="text-fade">scales</span>
-              </>
-            }
+          badge="How we deliver"
+          className="border-b pb-lg!"
+          heading={
+            <>
+              Engineering that holds <br /> up when the business{" "}
+              <span className="text-fade">scales</span>
+            </>
+          }
 
-            description="We build digital products that are secure, scalable, and maintainable, so your business can grow without limits."
-      
-          />
-     
+          description="We build digital products that are secure, scalable, and maintainable, so your business can grow without limits."
+        />
+
         <div className="mx-auto mt-2xl grid max-w-default gap-lg grid-cols-1 lg:grid-cols-2">
           {/* Column 1: Practice */}
           <div

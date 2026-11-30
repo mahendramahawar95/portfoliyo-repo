@@ -49,7 +49,7 @@ export const navigation: NavItem[] = [
       },
     ],
   },
-   {
+  {
     label: "About us",
     href: "/about",
     children: [
@@ -71,7 +71,7 @@ export const navigation: NavItem[] = [
       { label: "React Native", href: "/technologies/react-native" },
     ],
   },
- 
+
   {
     label: "Career",
     href: "/career",

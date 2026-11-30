@@ -26,8 +26,6 @@ const defaultTexts = [
   "AI Driven precision.",
 ];
 
-
-
 export function HeroSection({
   badge = "Building Digital Solutions · AI-Ready Engineering",
   heading = "Engineering the Future of Digital",
@@ -38,8 +36,6 @@ export function HeroSection({
 }: HeroSectionProps) {
   return (
     <>
- 
-
       <Section
         className={cn(
           "relative isolate w-full overflow-hidden bg-transparent",
@@ -47,7 +43,7 @@ export function HeroSection({
         )}
       >
         <div className="relative container text-center">
-          <Badge text={badge}/>
+          <Badge text={badge} />
           <h1 className="text-h1 mt-sm font-bold tracking-tight text-primary-dark">
             {heading}
           </h1>

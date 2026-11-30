@@ -143,7 +143,7 @@ export function ImpactTestimonials() {
             {/* Left column */}
             <div className="text-left">
               <SectionHeading
-               badge="Client Voices"
+                badge="Client Voices"
                 heading="Trusted by teams who ship"
                 description="Partners across industries on design, engineering, and AI - measured by outcomes, not slide decks."
               />

@@ -1,4 +1,4 @@
-import { Button} from "@repo/ui";
+import { Button } from "@repo/ui";
 import { OrbitCards } from "../../../../components/shared/orbit-cards/OrbitCards";
 import { ArrowRight } from "lucide-react";
 import { Section } from "../../../../components/shared/section/section";
@@ -7,11 +7,6 @@ import { SectionHeading } from "../../../../components/shared/section-heading/se
 //   value: string;
 //   label: string;
 // }
-
-
-
-
-
 
 export default function HeroSection() {
   // const metrics: Metric[] = [
@@ -27,15 +22,36 @@ export default function HeroSection() {
             <SectionHeading
               align="left"
               badge="Digital Product Stud"
-              heading={(<>Building Digital Products That <span className="text-secondary"> Scale </span> With Your <span>Business.</span></>)}
-              description={(<>fullstackdev helps forward-thinking startups and businesses bring ideas to life through intelligent, <span className="text-fade">high-performance digital solutions - combining smart development, automation, and clean design.</span></>)}
+              heading={
+                <>
+                  Building Digital Products That{" "}
+                  <span className="text-secondary"> Scale </span> With Your{" "}
+                  <span>Business.</span>
+                </>
+              }
+              description={
+                <>
+                  fullstackdev helps forward-thinking startups and businesses
+                  bring ideas to life through intelligent,{" "}
+                  <span className="text-fade">
+                    high-performance digital solutions - combining smart
+                    development, automation, and clean design.
+                  </span>
+                </>
+              }
             />
             <div className="mt-sm flex flex-wrap items-center gap-sm">
-              <Button variant={"primary"} className="text-background sm:w-fit w-full">
+              <Button
+                variant={"primary"}
+                className="text-background sm:w-fit w-full"
+              >
                 Start a Project
                 <ArrowRight className="size-icon" aria-hidden="true" />
               </Button>
-              <Button variant={"outline"} className="text-background sm:w-fit w-full">
+              <Button
+                variant={"outline"}
+                className="text-background sm:w-fit w-full"
+              >
                 View our services
                 <ArrowRight className="size-icon" aria-hidden="true" />
               </Button>

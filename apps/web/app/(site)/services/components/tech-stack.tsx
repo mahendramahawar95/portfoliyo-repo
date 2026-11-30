@@ -6,7 +6,6 @@ import type { ReactNode } from "react";
 import { cn } from "@repo/ui/lib/cn";
 import Image from "next/image";
 import { Section } from "../../../../components/shared/section/section";
-import { Badge } from "../../../../components/shared/badge/badge";
 import { SectionHeading } from "../../../../components/shared/section-heading/section-heading";
 
 export interface TechItem {

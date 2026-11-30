@@ -12,15 +12,11 @@ import { ScaleDock } from "../../components/home/scale-dock";
 import { Faq } from "../../components/home/faq";
 import { PreFooterBillboard } from "../../components/home/billboard";
 import { HeroSection } from "../../components/home/hero-section";
-import { OrbitCards } from "../../components/shared/orbit-cards/OrbitCards";
-
 
 export default function Page() {
   // console.log("test");
   return (
     <main className="flex relative w-full flex-col items-center justify-between min-h-screen">
-
-
       <HeroSection />
 
       <Testimomials />
@@ -31,8 +27,6 @@ export default function Page() {
       <ScaleDock />
       <Faq />
       <PreFooterBillboard />
-  
-
 
       {/* <TiltCard className="tilt-card">
         <div className="tilt-card__icon">★</div>

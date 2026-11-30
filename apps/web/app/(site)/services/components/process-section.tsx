@@ -95,8 +95,15 @@ const tones: Record<
 
 export function ProcessSection({
   badge = "How It Works",
-  heading = (<>From Idea to Launch -
-<span className="text-secondary"> <br/>A Clear Path Forward</span> </>),
+  heading = (
+    <>
+      From Idea to Launch -
+      <span className="text-secondary">
+        {" "}
+        <br />A Clear Path Forward
+      </span>{" "}
+    </>
+  ),
   intro = "Every project follows a proven, transparent process. No surprises - just consistent delivery from the first conversation to the final deployment.",
   steps = defaultSteps,
   className,
@@ -104,15 +111,13 @@ export function ProcessSection({
   return (
     <Section className={cn("text-ink-900", className)}>
       <div className="container">
-    
-            <SectionHeading
-              align="left"
-              flexRow={true}
-              heading={heading}
-              description={intro}
-              badge={badge}
-            />
-      
+        <SectionHeading
+          align="left"
+          flexRow={true}
+          heading={heading}
+          description={intro}
+          badge={badge}
+        />
 
         {/* Track: the 1px gap shows the divider lines between cells */}
         <ol
@@ -181,7 +186,6 @@ export function ProcessSection({
           })}
         </ol>
       </div>
-   
     </Section>
   );
 }

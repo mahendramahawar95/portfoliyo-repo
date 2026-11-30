@@ -11,12 +11,7 @@ import { TwitterIcon } from "../../../../components/icons/TwitterIcon";
 import { InstagramIcon } from "../../../../components/icons/InstagramIcon";
 
 type FieldName =
-  | "firstName"
-  | "lastName"
-  | "company"
-  | "phone"
-  | "email"
-  | "message";
+  "firstName" | "lastName" | "company" | "phone" | "email" | "message";
 
 export type ContactValues = Record<FieldName, string>;
 
@@ -58,11 +53,39 @@ export interface ContactSectionProps {
 }
 
 const fields: FieldConfig[] = [
-  { name: "firstName", label: "First Name", autoComplete: "given-name", required: true, half: true },
-  { name: "lastName", label: "Last Name", autoComplete: "family-name", half: true },
-  { name: "company", label: "Company", autoComplete: "organization", half: true },
-  { name: "phone", label: "Phone", type: "tel", autoComplete: "tel", half: true },
-  { name: "email", label: "Email", type: "email", autoComplete: "email", required: true },
+  {
+    name: "firstName",
+    label: "First Name",
+    autoComplete: "given-name",
+    required: true,
+    half: true,
+  },
+  {
+    name: "lastName",
+    label: "Last Name",
+    autoComplete: "family-name",
+    half: true,
+  },
+  {
+    name: "company",
+    label: "Company",
+    autoComplete: "organization",
+    half: true,
+  },
+  {
+    name: "phone",
+    label: "Phone",
+    type: "tel",
+    autoComplete: "tel",
+    half: true,
+  },
+  {
+    name: "email",
+    label: "Email",
+    type: "email",
+    autoComplete: "email",
+    required: true,
+  },
   { name: "message", label: "Message", multiline: true, required: true },
 ];
 
@@ -76,9 +99,20 @@ const emptyValues: ContactValues = {
 };
 
 const defaultDetails: ContactDetail[] = [
-  { label: "Project enquiries", value: "hello@FullstackDev.com", href: "mailto:hello@FullstackDev.com" },
-  { label: "Careers", value: "careers@FullstackDev.com", href: "mailto:careers@FullstackDev.com" },
-  { label: "Working hours", value: "Monday – Friday · 9:30 AM – 6:30 PM (IST)" },
+  {
+    label: "Project enquiries",
+    value: "hello@FullstackDev.com",
+    href: "mailto:hello@FullstackDev.com",
+  },
+  {
+    label: "Careers",
+    value: "careers@FullstackDev.com",
+    href: "mailto:careers@FullstackDev.com",
+  },
+  {
+    label: "Working hours",
+    value: "Monday – Friday · 9:30 AM – 6:30 PM (IST)",
+  },
 ];
 
 const social = "size-5";
@@ -92,7 +126,8 @@ const defaultSocials: SocialLink[] = [
 ];
 
 /** Sets the delay index used by the `stagger-item` utility. */
-const stagger = (index: number) => ({ "--stagger-index": index }) as CSSProperties;
+const stagger = (index: number) =>
+  ({ "--stagger-index": index }) as CSSProperties;
 
 const fieldClass =
   "w-full border-0 border-b border-ink-900/18 bg-transparent px-0 py-2 text-body text-foreground outline-none transition-colors duration-200 placeholder:text-ink-900/30 focus:border-trust-blue focus:shadow-[0_1px_0_0_var(--color-trust-blue)]";
@@ -215,9 +250,14 @@ export function ContactSection({
               <h2 className="mb-2 text-h4 font-bold leading-tight tracking-tight text-primary-dark">
                 {formTitle}
               </h2>
-              <p className="mb-lg text-lg text-content-secondary">{formIntro}</p>
+              <p className="mb-lg text-lg text-content-secondary">
+                {formIntro}
+              </p>
 
-              <form onSubmit={handleSubmit} className="grid gap-lg sm:grid-cols-2">
+              <form
+                onSubmit={handleSubmit}
+                className="grid gap-lg sm:grid-cols-2"
+              >
                 {fields.map((field) => (
                   <div
                     key={field.name}
@@ -269,12 +309,18 @@ export function ContactSection({
                   </button>
 
                   {status === "sent" && (
-                    <p role="status" className="animate-fade-up text-small font-medium text-trust-blue-dark">
+                    <p
+                      role="status"
+                      className="animate-fade-up text-small font-medium text-trust-blue-dark"
+                    >
                       Thank you! We will get back to you shortly.
                     </p>
                   )}
                   {status === "error" && (
-                    <p role="alert" className="animate-fade-up text-small font-medium text-danger">
+                    <p
+                      role="alert"
+                      className="animate-fade-up text-small font-medium text-danger"
+                    >
                       Something went wrong. Please try again or email us.
                     </p>
                   )}

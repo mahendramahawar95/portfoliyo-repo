@@ -76,7 +76,10 @@ function StepColumn({ steps, offset, mirrored, delay = 0 }: StepColumnProps) {
       {steps.map((step, i) => (
         <article
           key={step.title}
-          className={cn("flex gap-sm not-last:border-b not-last:border-white/10 not-last:pb-lg ", mirrored && "lg:flex-row-reverse lg:text-end")}
+          className={cn(
+            "flex gap-sm not-last:border-b not-last:border-white/10 not-last:pb-lg ",
+            mirrored && "lg:flex-row-reverse lg:text-end",
+          )}
         >
           <span className="pt-0.6 font-display text-small font-semibold leading-snug tracking-wider text-trust-blue/85">
             {String(offset + i + 1).padStart(2, "0")}
@@ -113,45 +116,47 @@ export function HowWeWork({
         className,
       )}
     >
-        <div className="container">
-      <div className="mx-auto max-w-default">
-        <div className="mb-2xl text-center">
-          <SectionHeading
-            align="center"
-            descClass="text-ice/75"
-            heading={heading}
-            description={description}
-            badge={badge}
-          />
-
-          {actions && (
-            <div className="mt-sm flex flex-wrap items-center gap-sm">{actions}</div>
-          )}
-        </div>
-
-        <div className="mx-auto grid gap-xl lg:w-11/12 lg:grid-cols-3 lg:items-end">
-          <StepColumn steps={steps.slice(0, half)} offset={0} mirrored />
-
-          {/* Center visual: hidden below lg */}
-          <div className="relative hidden animate-fade-up place-items-center text-center lg:grid">
-            <span
-              aria-hidden="true"
-              className="absolute size-[85%] -bottom-1 animate-glow rounded-full border border-trust-blue/20 bg-trust-blue/5"
+      <div className="container">
+        <div className="mx-auto max-w-default">
+          <div className="mb-2xl text-center">
+            <SectionHeading
+              align="center"
+              descClass="text-ice/75"
+              heading={heading}
+              description={description}
+              badge={badge}
             />
-            {/* Plain img: swap for next/image if you configure the image source */}
-            <Image
-              src={image.src}
-              alt={image.alt}
-              loading="lazy"
-              width={1000}
-              height={1000}
-              className="relative h-auto w-full max-w-full"
-            />
+
+            {actions && (
+              <div className="mt-sm flex flex-wrap items-center gap-sm">
+                {actions}
+              </div>
+            )}
           </div>
 
-          <StepColumn steps={steps.slice(half)} offset={half} delay={40} />
+          <div className="mx-auto grid gap-xl lg:w-11/12 lg:grid-cols-3 lg:items-end">
+            <StepColumn steps={steps.slice(0, half)} offset={0} mirrored />
+
+            {/* Center visual: hidden below lg */}
+            <div className="relative hidden animate-fade-up place-items-center text-center lg:grid">
+              <span
+                aria-hidden="true"
+                className="absolute size-[85%] -bottom-1 animate-glow rounded-full border border-trust-blue/20 bg-trust-blue/5"
+              />
+              {/* Plain img: swap for next/image if you configure the image source */}
+              <Image
+                src={image.src}
+                alt={image.alt}
+                loading="lazy"
+                width={1000}
+                height={1000}
+                className="relative h-auto w-full max-w-full"
+              />
+            </div>
+
+            <StepColumn steps={steps.slice(half)} offset={half} delay={40} />
+          </div>
         </div>
-      </div>
       </div>
     </Section>
   );

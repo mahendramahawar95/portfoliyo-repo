@@ -78,7 +78,6 @@ export function ScaleDock() {
     <Section className="">
       <div className="container">
         <div className="text-center">
-
           <SectionHeading
             badge="Product Engineering"
             align="center"

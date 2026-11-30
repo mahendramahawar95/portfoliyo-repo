@@ -49,7 +49,10 @@ export default function SiteCard({ site, onPreview }: Props) {
 
         <ul className="flex flex-wrap gap-2">
           {site.tags.map((t) => (
-            <li key={t} className="rounded-pill bg-badge-tag px-3 py-1 text-xs font-medium text-badge-text">
+            <li
+              key={t}
+              className="rounded-pill bg-badge-tag px-3 py-1 text-xs font-medium text-badge-text"
+            >
               {t}
             </li>
           ))}

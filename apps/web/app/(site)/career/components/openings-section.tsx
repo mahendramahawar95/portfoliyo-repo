@@ -64,7 +64,8 @@ const defaultJobs: Job[] = [
 ];
 
 /** Sets the delay index used by the `stagger-item` utility. */
-const stagger = (index: number) => ({ "--stagger-index": index }) as CSSProperties;
+const stagger = (index: number) =>
+  ({ "--stagger-index": index }) as CSSProperties;
 
 export function OpeningsSection({
   badge = "Join Us",
@@ -84,7 +85,10 @@ export function OpeningsSection({
         {/* Header */}
         <div className="mx-auto mb-xl animate-fade-up text-center">
           <span className="mb-md inline-flex items-center gap-2 rounded-pill bg-white px-4 py-2 shadow-sm">
-            <span className="size-2 rounded-pill bg-accent" aria-hidden="true" />
+            <span
+              className="size-2 rounded-pill bg-accent"
+              aria-hidden="true"
+            />
             <span className="text-xs font-medium uppercase tracking-widest text-muted">
               {badge}
             </span>
@@ -122,7 +126,10 @@ export function OpeningsSection({
                       </h3>
                     </Link>
 
-                    <ul aria-label="Role details" className="mb-3 flex flex-wrap gap-2">
+                    <ul
+                      aria-label="Role details"
+                      className="mb-3 flex flex-wrap gap-2"
+                    >
                       {meta.map((item) => (
                         <li
                           key={item.label}

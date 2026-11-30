@@ -52,11 +52,17 @@ const tagColors: Record<Tone, string> = {
 };
 
 /** Sets the delay index used by the `stagger-item` utility. */
-const stagger = (index: number) => ({ "--stagger-index": index }) as CSSProperties;
+const stagger = (index: number) =>
+  ({ "--stagger-index": index }) as CSSProperties;
 
 export function AiPractice({
   badge = "AI in Practice",
-  heading = <>Where AI shows<br/> up in real work</>,
+  heading = (
+    <>
+      Where AI shows
+      <br /> up in real work
+    </>
+  ),
   intro = "Not a demo reel - the places AI quietly removes friction for operations, product, and engineering teams.",
   items = defaultItems,
   className,
@@ -67,14 +73,13 @@ export function AiPractice({
       className={cn("relative z-1 text-ice", className)}
     >
       <div className="container">
-       
-            <SectionHeading
-            badgeSecond={true}
-            flexRow={true}
-              badge={badge}
-              heading={heading}
-              description={intro}
-            />
+        <SectionHeading
+          badgeSecond={true}
+          flexRow={true}
+          badge={badge}
+          heading={heading}
+          description={intro}
+        />
 
         {/* Rail: stacked on phones, three columns from md */}
         <div className="grid overflow-hidden rounded-card border border-trust-blue/20 bg-fade md:grid-cols-3">

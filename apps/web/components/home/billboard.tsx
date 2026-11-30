@@ -41,8 +41,11 @@ export function PreFooterBillboard({
             <div className="relative flex flex-col gap-lg">
               <div className="flex flex-wrap items-end justify-between gap-lg">
                 <div>
-                  <Badge text="Engineering Without Limits" className="border border-border-2 bg-fadeBg" />
-                    
+                  <Badge
+                    text="Engineering Without Limits"
+                    className="border border-border-2 bg-fadeBg"
+                  />
+
                   <h2 className="mt-md text-h1 font-bold tracking-tight">
                     Build Boldly.
                     <br />

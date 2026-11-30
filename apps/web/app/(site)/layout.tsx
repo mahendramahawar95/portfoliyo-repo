@@ -2,8 +2,6 @@ import MainBackground from "../../components/animations/MainBackground";
 import Footer from "../../components/footer/footer";
 import Header from "../../components/header";
 
-
-
 export default function SiteLayout({
   children,
 }: Readonly<{
@@ -11,7 +9,7 @@ export default function SiteLayout({
 }>) {
   return (
     <>
-    <MainBackground/>
+      <MainBackground />
       <Header />
       {children}
       <Footer />

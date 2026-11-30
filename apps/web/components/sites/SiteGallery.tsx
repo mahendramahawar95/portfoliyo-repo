@@ -7,7 +7,6 @@ import SitePreviewModal from "./SitePreviewModal";
 import { Site } from "../../types/site";
 import { Section } from "../shared/section/section";
 
-
 export default function SiteGallery({ sites }: { sites: Site[] }) {
   const [active, setActive] = useState<Site | null>(null);
 
@@ -18,7 +17,9 @@ export default function SiteGallery({ sites }: { sites: Site[] }) {
           <SiteCard key={s.slug} site={s} onPreview={setActive} />
         ))}
       </div>
-      {active && <SitePreviewModal site={active} onClose={() => setActive(null)} />}
+      {active && (
+        <SitePreviewModal site={active} onClose={() => setActive(null)} />
+      )}
     </Section>
   );
 }

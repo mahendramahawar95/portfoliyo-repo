@@ -5,14 +5,13 @@ import { OpeningsSection } from "./components/openings-section";
 import { PerksSection } from "./components/perks-section";
 
 export default function Page() {
- 
   return (
     <>
-    <CareersBanner/>
-    <CultureCards/>
-    <OpeningsSection/>
-    <PerksSection/>
-    <PreFooter/>
+      <CareersBanner />
+      <CultureCards />
+      <OpeningsSection />
+      <PerksSection />
+      <PreFooter />
     </>
-  )
+  );
 }

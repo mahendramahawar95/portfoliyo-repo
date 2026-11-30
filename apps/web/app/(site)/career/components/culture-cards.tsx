@@ -4,7 +4,6 @@ import { Clock, Crosshair, Sparkles, Sprout } from "lucide-react";
 import { cn } from "@repo/ui/lib/cn";
 import { Section } from "../../../../components/shared/section/section";
 
-
 type Tone = "navy" | "mist" | "cyan" | "orange";
 
 export interface CultureValue {
@@ -72,17 +71,15 @@ const tones: Record<Tone, { card: string; icon: string; text: string }> = {
 };
 
 /** Sets the delay index used by the `stagger-item` utility. */
-const stagger = (index: number) => ({ "--stagger-index": index }) as CSSProperties;
+const stagger = (index: number) =>
+  ({ "--stagger-index": index }) as CSSProperties;
 
 export function CultureCards({
   values = defaultValues,
   className,
 }: CultureCardsProps) {
   return (
-    <Section
-      aria-label="Our culture"
-      className={cn("relative z-1", className)}
-    >
+    <Section aria-label="Our culture" className={cn("relative z-1", className)}>
       <div className="container">
         <div className="grid gap-md sm:grid-cols-2 lg:grid-cols-4">
           {values.map((value, i) => {

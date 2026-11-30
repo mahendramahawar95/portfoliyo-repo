@@ -162,112 +162,117 @@ export function IndustriesSection({
       className={cn("relative z-1", className)}
     >
       <div className="container">
-      <div className="mx-auto max-w-default">
-        {/* Header */}
-        <div className="mb-xl grid items-end gap-md lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <span className="mb-md inline-flex items-center gap-2 rounded-pill bg-white px-4 py-2 shadow-sm">
-              <span className="size-2 rounded-pill bg-accent" aria-hidden="true" />
-              <span className="text-xs font-medium uppercase tracking-widest text-muted">
-                {badge}
+        <div className="mx-auto max-w-default">
+          {/* Header */}
+          <div className="mb-xl grid items-end gap-md lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <span className="mb-md inline-flex items-center gap-2 rounded-pill bg-white px-4 py-2 shadow-sm">
+                <span
+                  className="size-2 rounded-pill bg-accent"
+                  aria-hidden="true"
+                />
+                <span className="text-xs font-medium uppercase tracking-widest text-muted">
+                  {badge}
+                </span>
               </span>
-            </span>
-            <h2
-              id="industries-heading"
-              className="text-h2 font-bold tracking-tight text-primary-dark"
-            >
-              {heading}
-            </h2>
+              <h2
+                id="industries-heading"
+                className="text-h2 font-bold tracking-tight text-primary-dark"
+              >
+                {heading}
+              </h2>
+            </div>
+
+            <p className="text-lg text-content-secondary lg:col-span-5 lg:col-start-8">
+              {intro}
+            </p>
           </div>
 
-          <p className="text-lg text-content-secondary lg:col-span-5 lg:col-start-8">
-            {intro}
-          </p>
-        </div>
+          {/* Industry cards */}
+          <div className="grid gap-md md:grid-cols-2 lg:grid-cols-3">
+            {industries.map((industry, i) => {
+              const tone = tones[industry.tone];
 
-        {/* Industry cards */}
-        <div className="grid gap-md md:grid-cols-2 lg:grid-cols-3">
-          {industries.map((industry, i) => {
-            const tone = tones[industry.tone];
-
-            return (
-              <article
-                key={industry.title}
-                className={cn(
-                  "relative flex h-full flex-col gap-sm rounded-card border p-card transition duration-300 ease-smooth hover:-translate-y-1.5",
-                  tone.card,
-                )}
-              >
-                <span
-                  aria-hidden="true"
+              return (
+                <article
+                  key={industry.title}
                   className={cn(
-                    "absolute end-card top-card text-xs font-bold tabular-nums",
-                    tone.index,
+                    "relative flex h-full flex-col gap-sm rounded-card border p-card transition duration-300 ease-smooth hover:-translate-y-1.5",
+                    tone.card,
                   )}
                 >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "grid size-12 place-items-center rounded-md border",
-                    tone.icon,
-                  )}
-                >
-                  {industry.icon}
-                </span>
-
-                <h3 className="text-h5 font-semibold tracking-tight">
-                  {industry.title}
-                </h3>
-                <p className={cn("text-small leading-relaxed", tone.desc)}>
-                  {industry.description}
-                </p>
-
-                <div
-                  className={cn(
-                    "mt-auto flex items-center justify-between gap-sm border-t pt-sm",
-                    tone.meta,
-                  )}
-                >
-                  <span className="font-display text-h4 font-bold leading-none">
-                    {industry.projects}
-                    <span className="ms-1 font-body text-xs font-medium opacity-60">
-                      projects
-                    </span>
-                  </span>
-
-                  <Link
-                    href={industry.href ?? "/case-studies"}
+                  <span
+                    aria-hidden="true"
                     className={cn(
-                      "group inline-flex items-center gap-1.5 text-small font-semibold",
-                      tone.link,
+                      "absolute end-card top-card text-xs font-bold tabular-nums",
+                      tone.index,
                     )}
                   >
-                    Explore
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="size-3.5 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
-                    />
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
 
-        {/* Bottom CTA band */}
-        <div className="mt-lg flex flex-wrap items-center justify-between gap-md rounded-card border border-border bg-surface p-card">
-          <div>
-            <p className="text-h5 font-semibold tracking-tight text-primary-dark">
-              {ctaTitle}
-            </p>
-            <p className="mt-1 text-small text-content-secondary">{ctaText}</p>
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "grid size-12 place-items-center rounded-md border",
+                      tone.icon,
+                    )}
+                  >
+                    {industry.icon}
+                  </span>
+
+                  <h3 className="text-h5 font-semibold tracking-tight">
+                    {industry.title}
+                  </h3>
+                  <p className={cn("text-small leading-relaxed", tone.desc)}>
+                    {industry.description}
+                  </p>
+
+                  <div
+                    className={cn(
+                      "mt-auto flex items-center justify-between gap-sm border-t pt-sm",
+                      tone.meta,
+                    )}
+                  >
+                    <span className="font-display text-h4 font-bold leading-none">
+                      {industry.projects}
+                      <span className="ms-1 font-body text-xs font-medium opacity-60">
+                        projects
+                      </span>
+                    </span>
+
+                    <Link
+                      href={industry.href ?? "/case-studies"}
+                      className={cn(
+                        "group inline-flex items-center gap-1.5 text-small font-semibold",
+                        tone.link,
+                      )}
+                    >
+                      Explore
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="size-3.5 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+                      />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
-          <div className="shrink-0">{cta}</div>
+
+          {/* Bottom CTA band */}
+          <div className="mt-lg flex flex-wrap items-center justify-between gap-md rounded-card border border-border bg-surface p-card">
+            <div>
+              <p className="text-h5 font-semibold tracking-tight text-primary-dark">
+                {ctaTitle}
+              </p>
+              <p className="mt-1 text-small text-content-secondary">
+                {ctaText}
+              </p>
+            </div>
+            <div className="shrink-0">{cta}</div>
+          </div>
         </div>
-      </div>
       </div>
     </Section>
   );

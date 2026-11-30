@@ -160,14 +160,10 @@ export default function Testimomials({
   if (slides.length === 0) return null;
 
   return (
-    <Section
-      id="testimonial"
-      className=" bg-transparent overflow-hidden"
-    >
+    <Section id="testimonial" className=" bg-transparent overflow-hidden">
       <div className="text-center">
-
         <SectionHeading
-         badge="Product Engineering"
+          badge="Product Engineering"
           align="center"
           heading="Solutions Rooted in Design, Powered by AI"
           description="We blend design, engineering, and AI to build digital products that scale."
@@ -193,8 +189,9 @@ export default function Testimomials({
                           src={t.image}
                           alt={t.name}
                           className="aspect-square object-cover h-56 w-full"
-                          width={400}
-                          height={100}
+                          width={828}
+                          height={570}
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 652px"
                           priority={index < 3}
                         />
                       </div>

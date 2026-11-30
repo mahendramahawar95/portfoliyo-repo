@@ -6,7 +6,7 @@ export default function Marquee() {
   return (
     <Section className="">
       <div className="container">
-        <div className="text-center">          
+        <div className="text-center">
           <SectionHeading
             badge="Trusted Partners"
             align="center"

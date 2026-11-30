@@ -3,8 +3,8 @@ export type Site = {
   title: string;
   category: string;
   description: string;
-  url: string;          // deployed URL (iframe src)
-  thumbnail: string;    // tall full-page screenshot, e.g. /sites/acme.jpg
+  url: string; // deployed URL (iframe src)
+  thumbnail: string; // tall full-page screenshot, e.g. /sites/acme.jpg
   tags: string[];
   client?: string;
   year?: number;

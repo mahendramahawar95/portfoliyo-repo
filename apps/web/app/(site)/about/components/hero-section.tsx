@@ -1,5 +1,5 @@
-import { Button} from "@repo/ui";
-import { ArrowRight} from "lucide-react";
+import { Button } from "@repo/ui";
+import { ArrowRight } from "lucide-react";
 import { Section } from "../../../../components/shared/section/section";
 import { SectionHeading } from "../../../../components/shared/section-heading/section-heading";
 import CircleBalloons from "./technologies";
@@ -22,20 +22,28 @@ export default function HeroSection() {
           <div className="section-left w-full lg:w-[40%]">
             <SectionHeading
               badge="About FullstackDev · Est. 2016"
-              heading={<>Intelligent product engineering for the modern enterprise</>}
+              heading={
+                <>Intelligent product engineering for the modern enterprise</>
+              }
               description="We design and build scalable digital products with thoughtful UX, clean full-stack engineering, and AI-ready workflows - so ambitious teams can launch faster and grow with confidence."
             />
             <div className="mt-sm flex flex-wrap items-center gap-sm">
-              <Button variant={"primary"} className="text-background sm:w-fit w-full">
-               Discus a project
+              <Button
+                variant={"primary"}
+                className="text-background sm:w-fit w-full"
+              >
+                Discus a project
                 <ArrowRight className="size-icon" aria-hidden="true" />
               </Button>
-              <Button variant={"primary"} className="text-background sm:w-fit w-full">
+              <Button
+                variant={"primary"}
+                className="text-background sm:w-fit w-full"
+              >
                 View our services
                 <ArrowRight className="size-icon" aria-hidden="true" />
               </Button>
             </div>
-           <div
+            <div
               role="list"
               className="grid mt-lg grid-cols-1 border-t border-ink-900/10 pt-md sm:grid-cols-3 flex-col gap-2  "
             >
@@ -56,8 +64,8 @@ export default function HeroSection() {
             </div>
           </div>
           <div className="pb-0 lg:pt-lg pt-3xl w-full lg:w-[60%]">
-             <TiltCard className="p-0 w-full overflow-visible">
-            <CircleBalloons />
+            <TiltCard className="p-0 w-full overflow-visible">
+              <CircleBalloons />
             </TiltCard>
           </div>
         </div>

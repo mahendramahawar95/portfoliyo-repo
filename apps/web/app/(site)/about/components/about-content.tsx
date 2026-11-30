@@ -82,7 +82,8 @@ const tones: Record<
 };
 
 /** Sets the delay index used by the `stagger-item` utility. */
-const stagger = (index: number) => ({ "--stagger-index": index }) as CSSProperties;
+const stagger = (index: number) =>
+  ({ "--stagger-index": index }) as CSSProperties;
 
 function MetricCard({ metric, index }: { metric: AboutMetric; index: number }) {
   const tone = tones[metric.tone];
@@ -148,7 +149,10 @@ export function AboutContent({
         {/* Header */}
         <div className="mx-auto mb-xl  animate-fade-up text-center">
           <span className="mb-md inline-flex items-center gap-2 rounded-pill bg-white px-4 py-2 shadow-sm">
-            <span className="size-2 rounded-pill bg-accent" aria-hidden="true" />
+            <span
+              className="size-2 rounded-pill bg-accent"
+              aria-hidden="true"
+            />
             <span className="text-xs font-medium uppercase tracking-widest text-muted">
               {badge}
             </span>
@@ -189,7 +193,11 @@ export function AboutContent({
                 <MetricCard metric={featured} index={0} />
                 <div className="grid gap-md">
                   {rest.map((metric, i) => (
-                    <MetricCard key={metric.label} metric={metric} index={i + 1} />
+                    <MetricCard
+                      key={metric.label}
+                      metric={metric}
+                      index={i + 1}
+                    />
                   ))}
                 </div>
               </div>

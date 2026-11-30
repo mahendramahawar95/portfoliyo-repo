@@ -87,7 +87,8 @@ const phaseColors: Record<PhaseTone, string> = {
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Sets the delay index used by the `stagger-item` utility. */
-const stagger = (index: number) => ({ "--stagger-index": index }) as CSSProperties;
+const stagger = (index: number) =>
+  ({ "--stagger-index": index }) as CSSProperties;
 
 export function AboutCapRail({
   badge = "Capabilities",
@@ -110,7 +111,10 @@ export function AboutCapRail({
           {/* Lead */}
           <aside className="animate-fade-up relative flex p-sm gap-0.8  scrollbar-none lg:sticky lg:top-25  flex-col lg:self-start lg:overflow-y-auto ">
             <span className="mb-md inline-flex w-fit items-center gap-2 rounded-pill bg-white px-4 py-2 shadow-sm">
-              <span className="size-2 rounded-pill bg-accent" aria-hidden="true" />
+              <span
+                className="size-2 rounded-pill bg-accent"
+                aria-hidden="true"
+              />
               <span className="text-xs font-medium uppercase tracking-widest text-muted">
                 {badge}
               </span>
@@ -119,7 +123,9 @@ export function AboutCapRail({
               {title}
             </h2>
             <p className="mb-md text-body text-content-secondary">{lede}</p>
-            <p className="mb-md text-small font-medium text-primary-dark">{aside}</p>
+            <p className="mb-md text-small font-medium text-primary-dark">
+              {aside}
+            </p>
             <Link
               href={link.href}
               className="group inline-flex items-center gap-2 text-small font-semibold text-trust-blue-dark"

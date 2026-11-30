@@ -93,12 +93,12 @@ const tones: Record<Tone, { card: string; desc: string; number: string }> = {
 export function ServicesGrid({
   services = defaultServices,
   badge = "Capabilities",
- heading = (
-  <>
-    Build <span className="text-trust-blue">Smarter</span>  Scale{" "}
-    <span className="text-trust-blue">Faster</span>
-  </>
-),
+  heading = (
+    <>
+      Build <span className="text-trust-blue">Smarter</span> Scale{" "}
+      <span className="text-trust-blue">Faster</span>
+    </>
+  ),
   description = "",
   tagline = "fullstackdev helps forward-thinking startups and businesses bring ideas to life",
   taglineMuted = "through intelligent, high-performance digital solutions.",
@@ -113,12 +113,12 @@ export function ServicesGrid({
           <div className="grid grid-cols-1 items-stretch gap-md sm:grid-cols-2 lg:grid-cols-4">
             {/* First cell: intro */}
             <div className="flex animate-fade-up items-center">
-                <SectionHeading
-                  align="left"
-                  heading={heading}
-                  description={description}
-                  badge={badge}
-                />
+              <SectionHeading
+                align="left"
+                heading={heading}
+                description={description}
+                badge={badge}
+              />
             </div>
 
             {/* Six service cards */}

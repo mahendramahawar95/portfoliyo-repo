@@ -84,7 +84,8 @@ const defaultPerks: Perk[] = [
 ];
 
 /** Sets the delay index used by the `stagger-item` utility. */
-const stagger = (index: number) => ({ "--stagger-index": index }) as CSSProperties;
+const stagger = (index: number) =>
+  ({ "--stagger-index": index }) as CSSProperties;
 
 export function PerksSection({
   badge = "Life at FullstackDev",
@@ -113,7 +114,10 @@ export function PerksSection({
         {/* Header */}
         <div className="mx-auto mb-xl animate-fade-up text-center">
           <span className="mb-md inline-flex items-center gap-2 rounded-pill bg-white px-4 py-2 shadow-sm">
-            <span className="size-2 rounded-pill bg-accent" aria-hidden="true" />
+            <span
+              className="size-2 rounded-pill bg-accent"
+              aria-hidden="true"
+            />
             <span className="text-xs font-medium uppercase tracking-widest text-muted">
               {badge}
             </span>
@@ -122,7 +126,8 @@ export function PerksSection({
             {heading}
           </h2>
           <p className="text-lg text-content-secondary">
-            {lead} <span className="font-medium text-primary-dark">{leadStrong}</span>
+            {lead}{" "}
+            <span className="font-medium text-primary-dark">{leadStrong}</span>
           </p>
         </div>
 
@@ -150,7 +155,11 @@ export function PerksSection({
           ))}
 
           {Array.from({ length: fillers }).map((_, i) => (
-            <div key={i} aria-hidden="true" className="hidden bg-white md:block" />
+            <div
+              key={i}
+              aria-hidden="true"
+              className="hidden bg-white md:block"
+            />
           ))}
         </div>
       </div>

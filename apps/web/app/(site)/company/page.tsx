@@ -1,4 +1,3 @@
-
 import { Balloon } from "../../../components/shared/balloon-circle/Balloon";
 import Image from "next/image";
 
@@ -26,17 +25,14 @@ const techIcons = [
 ];
 
 export default function CircleBalloons({
-  image,
   balloonCount = 10,
   size = "w-full max-w-[420px]",
 }: CircleBalloonsProps) {
-  const balloons = Array.from(
-  { length: balloonCount },
-  (_, index) => ({
+  const balloons = Array.from({ length: balloonCount }, (_, index) => ({
     id: index,
-    icon: techIcons[index % techIcons.length] ?? devicon("react/react-original"),
-  })
-);
+    icon:
+      techIcons[index % techIcons.length] ?? devicon("react/react-original"),
+  }));
   return (
     <div className={`relative mx-auto aspect-square ${size}`}>
       {/* Outer Circle */}
