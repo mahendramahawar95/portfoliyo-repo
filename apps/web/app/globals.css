@@ -238,6 +238,9 @@
   --color-badge-success: oklch(0.93 0.08 150);
   --color-badge-text: oklch(0.42 0.17 277);
 
+
+
+
   /* ================================
      SHADOWS
   ================================= */
@@ -301,9 +304,11 @@
   --spacing-xl: clamp(1.75rem, 1.3rem + 1.8vw, 3rem);
   --spacing-2xl: clamp(2rem, 1.4rem + 2.4vw, 4rem);
   --spacing-3xl: clamp(2.5rem, 1.4rem + 4.4vw, 6rem);
-
   --spacing-card: 24px;
   --spacing-icon: 24px;
+
+
+
 
   /* ================================
      LAYOUT

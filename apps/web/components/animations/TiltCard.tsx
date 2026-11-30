@@ -105,9 +105,6 @@ export default function TiltCard({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 rounded-[inherit]"
             style={{
-              background:
-                "radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 60%)",
-              opacity: "var(--glare, 0)",
               transition: "opacity 300ms ease",
             }}
           />

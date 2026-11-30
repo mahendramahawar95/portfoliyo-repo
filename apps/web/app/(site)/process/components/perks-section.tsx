@@ -12,7 +12,7 @@ import {
   Zap,
 } from "lucide-react";
 import { cn } from "@repo/ui/lib/cn";
-import { Section } from "@repo/ui";
+import { Section } from "../../../../components/shared/section/section";
 
 export interface Perk {
   title: string;
@@ -132,7 +132,7 @@ export function PerksSection({
             <article
               key={perk.title}
               style={stagger(i)}
-              className="group stagger-item flex gap-4 bg-white p-lg transition-colors duration-300 hover:bg-surface-secondary"
+              className="group stagger-item flex gap-sm bg-white p-lg transition-colors duration-300 hover:bg-surface-secondary"
             >
               <span
                 aria-hidden="true"

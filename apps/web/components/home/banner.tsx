@@ -1,9 +1,10 @@
 // import Image from "next/image";
 // import { Hero, Button } from "@repo/ui";
 
-import { Button, Section } from "@repo/ui";
+import { Button } from "@repo/ui";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import { Section } from "../shared/section/section";
 export default function Banner() {
   return (
     <Section className="relative overflow-hidden glass-panel w-full">

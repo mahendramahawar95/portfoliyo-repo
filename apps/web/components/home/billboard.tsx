@@ -1,6 +1,7 @@
-import { Section } from "@repo/ui";
 import AnimatedGridBackground from "../animations/AnimatedGridBackground";
 import TiltCard from "../animations/TiltCard";
+import { Badge } from "../shared/badge/badge";
+import { Section } from "../shared/section/section";
 
 // apps/web/components/pre-footer-billboard.tsx
 interface Metric {
@@ -40,9 +41,8 @@ export function PreFooterBillboard({
             <div className="relative flex flex-col gap-lg">
               <div className="flex flex-wrap items-end justify-between gap-lg">
                 <div>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/6 px-4 py-2 text-xs font-medium uppercase tracking-widest text-white/70 before:size-2 before:rounded-full before:bg-accent">
-                    Engineering Without Limits
-                  </span>
+                  <Badge text="Engineering Without Limits" className="border border-border-2 bg-fadeBg" />
+                    
                   <h2 className="mt-md text-h1 font-bold tracking-tight">
                     Build Boldly.
                     <br />
@@ -71,18 +71,18 @@ export function PreFooterBillboard({
 
               <div
                 role="list"
-                className="flex flex-wrap items-stretch border-t border-white/12 pt-10"
+                className="flex flex-wrap items-stretch justify-between border-t border-card pt-10"
               >
                 {metrics.map((m) => (
                   <div
                     key={m.label}
                     role="listitem"
-                    className="flex min-w-28 flex-[1_1_8rem] flex-col gap-1 pb-0.6 pe-5 pt-1.4 not-last:me-5 not-last:border-e not-last:border-white/10 not-last:pe-6"
+                    className="relative mb-10 lg:mb-0 flex-[0_0_50%] lg:flex-[0_0_25%] gap-1 pe-lg after:absolute after:inset-y-0 lg:after:inset-e-[25%] after:inset-e-[10%] after:w-px not-last:after:bg-card after:bg-card lg:after:bg-transparent"
                   >
                     <strong className="text-h3 font-bold leading-none">
                       {m.value}
                     </strong>
-                    <span className="text-small text-white/60">{m.label}</span>
+                    <p className="text-small text-white/60">{m.label}</p>
                   </div>
                 ))}
               </div>

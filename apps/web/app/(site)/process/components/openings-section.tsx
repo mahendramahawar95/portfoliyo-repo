@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@repo/ui/lib/cn";
-import { Section } from "@repo/ui";
+import { Section } from "../../../../components/shared/section/section";
 
 export interface Job {
   title: string;

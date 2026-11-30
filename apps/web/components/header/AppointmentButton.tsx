@@ -6,7 +6,7 @@ export default function AppointmentButton() {
     <Button
       variant={"primary"}
       size="md"
-      className="text-background rounded-sm h-11.5"
+      className="text-background rounded-sm h-11.5 sm:block! hidden!"
     >
       <Link href="/contact">Contact Us</Link>
     </Button>

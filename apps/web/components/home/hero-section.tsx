@@ -1,14 +1,13 @@
 // apps/web/components/hero-section.tsx
 // Adjust the import paths below to where these components live in your repo.
 import type { ReactNode } from "react";
-import LightGradientMesh from "../../components/animations/LightGradientMesh";
 import MagneticButton from "../../components/animations/MagneticButton";
-import ParticleNetwork from "../../components/animations/ParticleNetwork";
 // import TextReveal from "../../components/TextReveal";
 import RotatingText from "../../components/animations/RotatingText";
 import { cn } from "@repo/ui/lib/cn";
-import { Badge, Section } from "@repo/ui";
-import MainBackground from "../animations/MainBackground";
+import { Section } from "../shared/section/section";
+import { Badge } from "../shared/badge/badge";
+
 export interface HeroSectionProps {
   badge?: string;
   heading?: ReactNode;
@@ -47,24 +46,15 @@ export function HeroSection({
           className,
         )}
       >
-        <div className="relative z-10 mx-auto max-w-5xl text-center">
-          <Badge className="mb-md inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm">
-            <span
-              className="size-2 rounded-full bg-accent"
-              aria-hidden="true"
-            />
-            <span className="text-xs font-medium uppercase tracking-widest text-muted">
-              {badge}
-            </span>
-          </Badge>
-
-          <h1 className="text-h1 font-bold tracking-tight text-primary-dark">
+        <div className="relative container text-center">
+          <Badge text={badge}/>
+          <h1 className="text-h1 mt-sm font-bold tracking-tight text-primary-dark">
             {heading}
           </h1>
 
           <RotatingText
             texts={texts}
-            className="justify-self-start bg-linear-to-r from-primary via-secondary to-primary-light bg-clip-text text-h2 font-bold text-transparent box-decoration-clone transition-all duration-700 ease-out"
+            className="justify-self-start bg-linear-to-r w-full from-primary via-secondary to-primary-light bg-clip-text text-h2 font-bold text-transparent box-decoration-clone transition-all duration-700 ease-out"
           />
 
           <p className="mx-auto mb-lg mt-md max-w-4xl text-body-lg leading-8 text-content-secondary">

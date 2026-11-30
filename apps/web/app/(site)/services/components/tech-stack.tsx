@@ -5,7 +5,9 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import { cn } from "@repo/ui/lib/cn";
 import Image from "next/image";
-import { Badge, Section, SectionHeading } from "@repo/ui";
+import { Section } from "../../../../components/shared/section/section";
+import { Badge } from "../../../../components/shared/badge/badge";
+import { SectionHeading } from "../../../../components/shared/section-heading/section-heading";
 
 export interface TechItem {
   name: string;
@@ -43,7 +45,10 @@ const defaultLanes: TechLane[] = [
         name: "AWS",
         icon: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/amazon-web-services.svg",
       },
-      { name: "Google Cloud", icon: devicon("googlecloud/googlecloud-original") },
+      {
+        name: "Google Cloud",
+        icon: devicon("googlecloud/googlecloud-original"),
+      },
       {
         name: "Azure",
         icon: devicon("azure/azure-original"),
@@ -81,7 +86,10 @@ const defaultLanes: TechLane[] = [
       { name: "MongoDB", icon: devicon("mongodb/mongodb-original") },
       { name: "Redis", icon: devicon("redis/redis-original") },
       { name: "MySQL", icon: devicon("mysql/mysql-original") },
-      { name: "Elasticsearch", icon: devicon("elasticsearch/elasticsearch-original") },
+      {
+        name: "Elasticsearch",
+        icon: devicon("elasticsearch/elasticsearch-original"),
+      },
       { name: "Firebase", icon: devicon("firebase/firebase-plain") },
     ],
   },
@@ -89,7 +97,12 @@ const defaultLanes: TechLane[] = [
 
 export function TechStack({
   badge = "Engineering Stack",
-  heading = "Built on tools that hold up in production",
+  heading = (
+    <>
+      Built on <span className="text-secondary italic">tools</span> that <br />
+      hold up in prodction
+    </>
+  ),
   lede = "Not a logo wall - the layers we actually ship with: cloud, product surfaces, intelligence, and the data systems underneath.",
   lanes = defaultLanes,
   defaultActive = "Azure",
@@ -108,31 +121,19 @@ export function TechStack({
       className={cn("relative z-1", className)}
     >
       <div className="container">
-      <div className="mx-auto max-w-default">
         {/* Header */}
-        <div className="mb-xl grid items-end gap-md lg:grid-cols-12">
-                  <div className="lg:col-span-5">
-                    <Badge className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm">
-                      <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
-                      <span className="text-xs font-medium uppercase tracking-widest text-muted">
-                        {badge}
-                      </span>
-                    </Badge>
-        
-                    <SectionHeading
-                      align="left"
-                      descClass="text-left"
-                      heading={heading}
-                      description=""
-                      headingClass="m-0 font-bold tracking-tight text-primary-dark dot-after"
-                      className="mb-0 mt-4"
-                    />
-                  </div>
-        
-                  <p className="text-lg text-content-secondary lg:col-span-4 lg:col-start-9">
+
+        <SectionHeading
+          heading={heading}
+          badge={badge}
+          description={lede}
+          flexRow={true}
+        />
+
+        {/* <p className="text-lg text-content-secondary lg:col-span-4 lg:col-start-9">
                     {lede}
-                  </p>
-                </div>
+                  </p> */}
+
         {/* Atlas */}
         <div className="flex flex-col p-md gap-md rounded-xl border border-ink-900/8 bg-tech-atlas p-4.6 backdrop-blur-sm">
           {lanes.map((lane, i) => {
@@ -195,7 +196,10 @@ export function TechStack({
                 <strong className="font-semibold text-primary-dark">
                   {activeItem.name}
                 </strong>{" "}
-                · <em className="not-italic text-trust-blue-dark">{activeLane.title}</em>{" "}
+                ·{" "}
+                <em className="not-italic text-trust-blue-dark">
+                  {activeLane.title}
+                </em>{" "}
                 - {activeItem.note ?? activeLane.description}
               </>
             ) : (
@@ -203,7 +207,6 @@ export function TechStack({
             )}
           </p>
         </div>
-      </div>
       </div>
     </Section>
   );

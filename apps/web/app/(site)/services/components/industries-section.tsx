@@ -10,8 +10,9 @@ import {
   ShoppingCart,
   Truck,
 } from "lucide-react";
-import { Button, Section } from "@repo/ui";
+import { Button } from "@repo/ui";
 import { cn } from "@repo/ui/lib/cn";
+import { Section } from "../../../../components/shared/section/section";
 
 type Tone = "navy" | "soft" | "cyan" | "orange";
 
@@ -140,7 +141,7 @@ export function IndustriesSection({
     <>
       Deep Domain Knowledge
       <br />
-      <span className="text-secondary dot-after">Across Every Vertical</span>
+      <span className="text-secondary">Across Every Vertical</span>
     </>
   ),
   intro = "We have shipped products across a wide range of industries. That cross-domain experience means we bring pattern recognition - and proven solutions - to every new challenge.",
@@ -185,7 +186,7 @@ export function IndustriesSection({
         </div>
 
         {/* Industry cards */}
-        <div className="grid gap-sm md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-md md:grid-cols-2 lg:grid-cols-3">
           {industries.map((industry, i) => {
             const tone = tones[industry.tone];
 

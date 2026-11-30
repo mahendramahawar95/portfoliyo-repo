@@ -20,7 +20,7 @@ export default function MobileMenu() {
       {open && (
         <>
           <div
-            className=" fixed inset-0 bg-overlay"
+            className=" fixed inset-0 bg-overlay h-screen bottom-0"
             onClick={() => setOpen(false)}
           />
 
@@ -38,10 +38,11 @@ export default function MobileMenu() {
 
             <ul className="margin-0 list-none padding-0">
               {navigation.map((item) => (
-                <li className="border-b border-border" key={item.href}>
+                <li onClick={()=>setOpen(false)} className="border-b border-border" key={item.href}>
                   <Link
                     className="block py-3 text-base font-medium"
                     href={item.href}
+                   
                   >
                     {item.label}
                   </Link>
@@ -50,10 +51,10 @@ export default function MobileMenu() {
             </ul>
 
             <Link
-              href="/appointment"
+              href="/contact"
               className="flex mt-6 w-full justify-center height-12 text-center py-3 bg-primary text-white "
             >
-              Book Appointment
+              Contact us
             </Link>
           </aside>
         </>

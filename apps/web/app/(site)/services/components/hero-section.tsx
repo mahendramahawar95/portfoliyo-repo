@@ -1,50 +1,46 @@
-import { Badge, Button, Section, SectionHeading } from "@repo/ui";
+import { Button} from "@repo/ui";
 import { OrbitCards } from "../../../../components/shared/orbit-cards/OrbitCards";
 import { ArrowRight } from "lucide-react";
-interface Metric {
-  value: string;
-  label: string;
-}
+import { Section } from "../../../../components/shared/section/section";
+import { SectionHeading } from "../../../../components/shared/section-heading/section-heading";
+// interface Metric {
+//   value: string;
+//   label: string;
+// }
+
+
+
+
+
 
 export default function HeroSection() {
-  const metrics: Metric[] = [
-    { value: "110+", label: "Projects Delivered" },
-    { value: "70+", label: "Happy Clients" },
-    { value: "6", label: "Core Services" },
-  ];
+  // const metrics: Metric[] = [
+  //   { value: "110+", label: "Projects Delivered" },
+  //   { value: "70+", label: "Happy Clients" },
+  //   { value: "6", label: "Core Services" },
+  // ];
   return (
     <Section className="">
       <div className="container">
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)]">
-          <div className="section-left">
-            <Badge className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ">
-              <span
-                className="size-2 rounded-full bg-accent"
-                aria-hidden="true"
-              />
-              <span className="text-xs font-medium uppercase tracking-widest text-muted">
-                Digital Product Stud
-              </span>
-            </Badge>
+        <div className="flex flex-col gap-sm lg:flex-row">
+          <div className="section-left w-full lg:w-[35%]">
             <SectionHeading
               align="left"
-              descClass="text-fade-second"
+              badge="Digital Product Stud"
               heading={(<>Building Digital Products That <span className="text-secondary"> Scale </span> With Your <span>Business.</span></>)}
               description={(<>fullstackdev helps forward-thinking startups and businesses bring ideas to life through intelligent, <span className="text-fade">high-performance digital solutions - combining smart development, automation, and clean design.</span></>)}
-              headingClass="m-0 font-extrabold tracking-tight text-primary-dark "
-              className="mt-4 mb-4" 
             />
             <div className="mt-sm flex flex-wrap items-center gap-sm">
-              <Button variant={"primary"} className="text-background">
+              <Button variant={"primary"} className="text-background sm:w-fit w-full">
                 Start a Project
                 <ArrowRight className="size-icon" aria-hidden="true" />
               </Button>
-              <Button variant={"outline"} className="text-background">
+              <Button variant={"outline"} className="text-background sm:w-fit w-full">
                 View our services
                 <ArrowRight className="size-icon" aria-hidden="true" />
               </Button>
             </div>
-            <div
+            {/* <div
               role="list"
               className="grid mt-lg grid-cols-1 border-t border-ink-900/10 pt-md sm:grid-cols-3 flex-col gap-2  "
             >
@@ -62,9 +58,9 @@ export default function HeroSection() {
                   </span>
                 </div>
               ))}
-            </div>
+            </div> */}
           </div>
-          <div className="pt-0">
+          <div className="pt-0 w-full lg:w-[65%]">
             <OrbitCards
               className="p-0!"
               centerTitle="MAHENDRA"

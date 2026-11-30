@@ -2,7 +2,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Clock, Crosshair, Sparkles, Sprout } from "lucide-react";
 import { cn } from "@repo/ui/lib/cn";
-import { Section } from "@repo/ui";
+import { Section } from "../../../../components/shared/section/section";
+
 
 type Tone = "navy" | "mist" | "cyan" | "orange";
 

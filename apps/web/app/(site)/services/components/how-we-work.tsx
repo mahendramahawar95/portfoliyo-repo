@@ -1,8 +1,9 @@
 // apps/web/components/sections/how-we-work.tsx
 import type { ReactNode } from "react";
-import { Badge, Section, SectionHeading } from "@repo/ui";
 import { cn } from "@repo/ui/lib/cn";
 import Image from "next/image";
+import { Section } from "../../../../components/shared/section/section";
+import { SectionHeading } from "../../../../components/shared/section-heading/section-heading";
 
 export interface WorkStep {
   title: string;
@@ -75,7 +76,7 @@ function StepColumn({ steps, offset, mirrored, delay = 0 }: StepColumnProps) {
       {steps.map((step, i) => (
         <article
           key={step.title}
-          className={cn("flex gap-4 not-last:border-b not-last:border-white/10 not-last:pb-lg ", mirrored && "lg:flex-row-reverse lg:text-end")}
+          className={cn("flex gap-sm not-last:border-b not-last:border-white/10 not-last:pb-lg ", mirrored && "lg:flex-row-reverse lg:text-end")}
         >
           <span className="pt-0.6 font-display text-small font-semibold leading-snug tracking-wider text-trust-blue/85">
             {String(offset + i + 1).padStart(2, "0")}
@@ -84,7 +85,7 @@ function StepColumn({ steps, offset, mirrored, delay = 0 }: StepColumnProps) {
             <h3 className="mb-2 text-body-lg font-semibold leading-snug tracking-tight text-white">
               {step.title}
             </h3>
-            <p className="max-w-[28ch] text-md leading-relaxed text-white/58">
+            <p className="text-md leading-relaxed text-white/58">
               {step.description}
             </p>
           </div>
@@ -115,20 +116,12 @@ export function HowWeWork({
         <div className="container">
       <div className="mx-auto max-w-default">
         <div className="mb-2xl text-center">
-          <Badge className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/8 px-4 py-2">
-            <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
-            <span className="text-xs font-medium uppercase tracking-widest text-ice/70">
-              {badge}
-            </span>
-          </Badge>
-
           <SectionHeading
             align="center"
-            descClass="text-center text-lg"
+            descClass="text-ice/75"
             heading={heading}
             description={description}
-            headingClass="m-0 font-bold tracking-tight text-white"
-            className="mb-4 mt-4"
+            badge={badge}
           />
 
           {actions && (

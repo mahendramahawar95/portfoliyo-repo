@@ -5,10 +5,9 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-  Section,
-  SectionHeading,
-  Badge,
 } from "@repo/ui";
+import { Section } from "../shared/section/section";
+import { SectionHeading } from "../shared/section-heading/section-heading";
 
 type Tone = "orange" | "cyan" | "neutral";
 
@@ -143,21 +142,10 @@ export function ImpactTestimonials() {
           >
             {/* Left column */}
             <div className="text-left">
-              <Badge className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ">
-                <span
-                  className="size-2 rounded-full bg-accent"
-                  aria-hidden="true"
-                />
-                <span className="text-xs font-medium uppercase tracking-widest text-muted">
-                  Client Voices
-                </span>
-              </Badge>
               <SectionHeading
-                align="left"
+               badge="Client Voices"
                 heading="Trusted by teams who ship"
                 description="Partners across industries on design, engineering, and AI - measured by outcomes, not slide decks."
-                headingClass="mb-4 mt-4 max-w-[738px] font-bold tracking-tight text-primary-dark"
-                className="mb-0"
               />
               <div className="flex items-center gap-3">
                 <CarouselPrevious className="static size-11 translate-y-0 inset-auto" />

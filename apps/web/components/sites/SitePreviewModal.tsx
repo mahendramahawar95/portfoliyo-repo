@@ -30,7 +30,7 @@ export default function SitePreviewModal({ site, onClose }: Props) {
     <div role="dialog" aria-modal="true" aria-label={site.title}
          className="fixed inset-0 z-100 flex flex-col bg-ink-900/95 animate-fade-in">
       {/* Top bar */}
-      <header className="flex items-center gap-4 border-b border-white/10 bg-dark-bg px-4 py-3 text-ice">
+      <header className="flex items-center gap-sm border-b border-white/10 bg-dark-bg px-4 py-3 text-ice">
         <h2 className="truncate font-display text-h5">{site.title}</h2>
 
         <div className="mx-auto hidden gap-1 rounded-pill bg-white/10 p-1 md:flex">

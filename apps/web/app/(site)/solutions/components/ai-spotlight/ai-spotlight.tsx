@@ -11,7 +11,8 @@ import {
   type AiTone,
 } from "./ai-capabilities";
 import Image from "next/image";
-import { Section } from "@repo/ui";
+import { Section } from "../../../../../components/shared/section/section";
+
 
 export interface AiSpotlightProps {
   capabilities?: AiCapability[];

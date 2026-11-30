@@ -1,9 +1,12 @@
 // apps/web/components/sections/ai-hero.tsx
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
-import { Badge, Button, Section, SectionHeading } from "@repo/ui";
+import { Button } from "@repo/ui";
 import { cn } from "@repo/ui/lib/cn";
 import AiOrbitSection from "../../../../components/shared/ai-section/ai-orbit";
+import { Section } from "../../../../components/shared/section/section";
+import { SectionHeading } from "../../../../components/shared/section-heading/section-heading";
+import { ArrowRight } from "lucide-react";
 
 export interface AiSignalCard {
   label: string;
@@ -45,7 +48,7 @@ const stagger = (index: number) =>
 
 function TickerGroup({ items, hidden }: { items: string[]; hidden?: boolean }) {
   return (
-    <ul aria-hidden={hidden} className="flex gap-4  shrink-0 items-center">
+    <ul aria-hidden={hidden} className="flex gap-sm  shrink-0 items-center">
       {items.map((label, i) => (
         <li
           key={`${label}-${i}`}
@@ -86,21 +89,13 @@ export function AiHero({
           <div className="grid items-center gap-xl lg:grid-cols-2">
             {/* Copy */}
             <div>
-              <Badge className="inline-flex items-center gap-2 rounded-full bg-fadeBg border-border-2 border mb-4 px-4 py-2 shadow-sm ">
-                <span
-                  className="size-2 rounded-full bg-accent"
-                  aria-hidden="true"
-                />
-                <span className="text-xs font-medium uppercase tracking-widest text-muted">
-                  AI Capabilities
-                </span>
-              </Badge>
-
               <SectionHeading
-                align="left"
-                descClass="stagger-item mb-0  text-h3 font-medium leading-tight tracking-tight text-white"
-                description="Your AI operating layer for products, operations, and engineering."
-                headingClass="text-display font-extrabold mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-2 pe-3 text-brand leading-none tracking-tighter text-white"
+                badgeSecond={true}     
+                badge={badge} 
+                className="mb-lg!"
+                descClass="text-h3 text-white"
+                headingClass="text-display"
+                description={title}
                 heading={
                   <>
                     <span>{brandPrefix}</span>
@@ -124,26 +119,18 @@ export function AiHero({
                 {lead}
               </p>
 
-              <div
-                style={stagger(4)}
-                className="stagger-item flex flex-wrap items-center gap-md"
-              >
-                {primaryCta}
-                <Link
-                  href={secondaryLink.href}
-                  className="group inline-flex items-center gap-2 text-small font-semibold text-white transition-colors hover:text-trust-blue"
-                >
-                  {secondaryLink.label}
-                  <span
-                    aria-hidden="true"
-                    className="inline-block transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
-                  >
-                    →
-                  </span>
-                </Link>
-              </div>
+             <div className="flex flex-wrap items-center gap-sm">
+              <Button variant={"primary"} className="text-background  w-full sm:w-fit">
+                Explore capabilities
+                <ArrowRight className="size-icon" aria-hidden="true" />
+              </Button>
+              <a className="flex gap-2 w-full sm:w-fit "  href="/coontact">
+                Talk to an engineer
+                <ArrowRight className="size-icon" aria-hidden="true" />
+              </a>
             </div>
 
+</div>
             {/* Visual */}
             <AiOrbitSection className="max-w-110" />
           </div>

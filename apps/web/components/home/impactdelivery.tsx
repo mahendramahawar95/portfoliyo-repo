@@ -1,4 +1,5 @@
-import { Badge, Section, SectionHeading } from "@repo/ui";
+import { SectionHeading } from "../shared/section-heading/section-heading";
+import { Section } from "../shared/section/section";
 
 export interface ImpactStat {
   label: string;
@@ -34,22 +35,12 @@ export function ImpactDelivery({ stats = defaultStats }: ImpactDeliveryProps) {
     <Section className="">
       <div className="container">
         <div className="text-center">
-          <Badge className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ">
-            <span
-              className="size-2 rounded-full bg-accent"
-              aria-hidden="true"
-            />
-            <span className="text-xs font-medium uppercase tracking-widest text-muted">
-              Impact & Delivery
-            </span>
-          </Badge>
           <SectionHeading
+           badge="Impact & Delivery"
             align="center"
-            descClass=""
-            heading="We build products that matter."
+            descClass="max-w-200"
+            heading="We build products that matter"
             description="Thoughtful design, clean full-stack engineering, and AI where it actually helps - from the first prototype to post-launch growth. Web, mobile, or smarter digital interfaces: we think with you and build for what’s next."
-            headingClass="mb-4 mt-4 font-bold tracking-tight text-primary-dark max-w-[738px]"
-            className="mb-3xl"
           />
         </div>
 
@@ -58,7 +49,7 @@ export function ImpactDelivery({ stats = defaultStats }: ImpactDeliveryProps) {
             <div
               key={stat.label}
               style={{ animationDelay: `${i * 120}ms` }}
-              className="relative flex animate-fade-up flex-col gap-xs px-lg py-xl transition-colors duration-300 hover:bg-trust-blue/8 max-sm:not-last:border-b max-sm:not-last:border-white/10 after:absolute after:inset-y-[18%] after:end-0 after:hidden after:w-px after:bg-white/12 sm:not-last:after:block"
+              className="relative flex animate-fade-up flex-col gap-xs px-lg py-xl transition-colors duration-300 hover:bg-trust-blue/8 max-sm:not-last:border-b max-sm:not-last:border-white/10 after:absolute after:inset-y-[18%] after:inset-e-0 after:hidden after:w-px after:bg-white/12 sm:not-last:after:block"
             >
               <span className="text-kicker font-bold uppercase tracking-kicker text-trust-blue">
                 {stat.label}

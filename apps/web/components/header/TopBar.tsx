@@ -15,7 +15,7 @@ export default function TopBar() {
     >
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center h-10">
-          <div className="*:flex *:items-center *:gap-1  flex gap-4 items-center text-sm *:text-sm *:text-text-secondary *:no-underline">
+          <div className="*:flex *:items-center *:gap-1  flex gap-sm items-center text-sm *:text-sm *:text-text-secondary *:no-underline">
             <a href="tel:+18001234567">
               <Phone className="size-4  text-primary" />
               +1 (800) 123 4567

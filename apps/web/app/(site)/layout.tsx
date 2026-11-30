@@ -3,6 +3,7 @@ import Footer from "../../components/footer/footer";
 import Header from "../../components/header";
 
 
+
 export default function SiteLayout({
   children,
 }: Readonly<{
@@ -12,9 +13,7 @@ export default function SiteLayout({
     <>
     <MainBackground/>
       <Header />
-
-      <main>{children}</main>
-
+      {children}
       <Footer />
     </>
   );

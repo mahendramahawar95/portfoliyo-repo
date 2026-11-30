@@ -1,7 +1,8 @@
 // apps/web/components/sections/ai-practice.tsx
 import type { CSSProperties, ReactNode } from "react";
-import { Badge, Section, SectionHeading } from "@repo/ui";
 import { cn } from "@repo/ui/lib/cn";
+import { Section } from "../../../../components/shared/section/section";
+import { SectionHeading } from "../../../../components/shared/section-heading/section-heading";
 
 type Tone = "cyan" | "orange" | "navy";
 
@@ -55,7 +56,7 @@ const stagger = (index: number) => ({ "--stagger-index": index }) as CSSProperti
 
 export function AiPractice({
   badge = "AI in Practice",
-  heading = "Where AI shows up in real work",
+  heading = <>Where AI shows<br/> up in real work</>,
   intro = "Not a demo reel - the places AI quietly removes friction for operations, product, and engineering teams.",
   items = defaultItems,
   className,
@@ -66,28 +67,14 @@ export function AiPractice({
       className={cn("relative z-1 text-ice", className)}
     >
       <div className="container">
-      <div className="mx-auto max-w-default">
-        <div className="mb-xl grid animate-fade-up items-end gap-md lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Badge className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/8 px-4 py-2">
-              <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
-              <span className="text-xs font-medium uppercase tracking-widest text-ice/70">
-                {badge}
-              </span>
-            </Badge>
-
+       
             <SectionHeading
-              align="left"
+            badgeSecond={true}
+            flexRow={true}
+              badge={badge}
               heading={heading}
-              headingClass="m-0 font-bold tracking-tight text-white dot-after"
-              className="mb-0 mt-4"
+              description={intro}
             />
-          </div>
-
-          <p className="text-lg text-ice/70 lg:col-span-4 lg:col-start-9">
-            {intro}
-          </p>
-        </div>
 
         {/* Rail: stacked on phones, three columns from md */}
         <div className="grid overflow-hidden rounded-card border border-trust-blue/20 bg-fade md:grid-cols-3">
@@ -114,7 +101,6 @@ export function AiPractice({
             </article>
           ))}
         </div>
-      </div>
       </div>
     </Section>
   );

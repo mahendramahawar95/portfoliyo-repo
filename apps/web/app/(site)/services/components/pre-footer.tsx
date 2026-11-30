@@ -1,9 +1,10 @@
 // apps/web/components/sections/pre-footer.tsx
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
-import { Button, Section } from "@repo/ui";
+import { Button } from "@repo/ui";
 import { cn } from "@repo/ui/lib/cn";
 import AnimatedGridBackground from "../../../../components/animations/AnimatedGridBackground";
+import { Section } from "../../../../components/shared/section/section";
 
 export interface ImpactNumber {
   value: string;

@@ -1,7 +1,8 @@
 // apps/web/components/sections/services-grid.tsx
 import type { ReactNode } from "react";
-import { Badge, Button, Section, SectionHeading } from "@repo/ui";
 import { cn } from "@repo/ui/lib/cn";
+import { Section } from "../../../../components/shared/section/section";
+import { SectionHeading } from "../../../../components/shared/section-heading/section-heading";
 
 type Tone = "soft" | "cyan" | "orange" | "navy";
 
@@ -109,31 +110,15 @@ export function ServicesGrid({
     <Section className={cn("py-3xl", className)}>
       <div className="container">
         <div className="mx-auto max-w-default">
-          <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 items-stretch gap-md sm:grid-cols-2 lg:grid-cols-4">
             {/* First cell: intro */}
             <div className="flex animate-fade-up items-center">
-              <div>
-                <Badge className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm">
-                  <span
-                    className="size-2 rounded-full bg-accent"
-                    aria-hidden="true"
-                  />
-                  <span className="text-xs font-medium uppercase tracking-widest text-muted">
-                    {badge}
-                  </span>
-                </Badge>
-
                 <SectionHeading
                   align="left"
-                  descClass="text-left"
                   heading={heading}
                   description={description}
-                  headingClass="m-0 font-bold tracking-tight text-primary-dark"
-                  className="mb-4 mt-4"
+                  badge={badge}
                 />
-
-              
-              </div>
             </div>
 
             {/* Six service cards */}
@@ -145,18 +130,18 @@ export function ServicesGrid({
                   key={service.title}
                   style={{ animationDelay: `${(i + 1) * 80}ms` }}
                   className={cn(
-                    "p-md relative flex min-h-62 animate-fade-up flex-col gap-3.4 overflow-hidden rounded-card border border-ink-900/10  transition duration-350 ease-smooth hover:-translate-y-1.5 hover:shadow-lg",
+                    "p-md relative flex min-h-62 animate-fade-up flex-col gap-xs overflow-hidden rounded-card border border-ink-900/10  transition duration-350 ease-smooth hover:-translate-y-1.5 hover:shadow-lg",
                     tone.card,
                   )}
                 >
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-start justify-between gap-sm">
                     <h3 className="text-h5 mb-2 font-semibold tracking-tight">
                       {service.title}
                     </h3>
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "text-xs font-bold tabular-nums",
+                        "text-md font-bold tabular-nums",
                         tone.number,
                       )}
                     >
@@ -164,7 +149,7 @@ export function ServicesGrid({
                     </span>
                   </div>
 
-                  <p className={cn("text-sm leading-relaxed", tone.desc)}>
+                  <p className={cn("text-md leading-relaxed", tone.desc)}>
                     {service.description}
                   </p>
 

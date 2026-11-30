@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { cn } from "@repo/ui/lib/cn";
 import { markets as defaultMarkets, marketFlag, type Market } from "./markets";
 import { HoloGlobe } from "./holo-globe";
-import { Section } from "@repo/ui";
+import { Section } from "../../../../../components/shared/section/section";
 
 export interface MarketsHoloProps {
   badge?: string;
@@ -135,7 +135,7 @@ export function MarketsHolo({
           </div>
 
           {/* Viewport: the globe */}
-          <div className="relative order-1 min-h-96 overflow-hidden rounded-card border border-trust-blue/30 bg-linear-160 from-ink-900 via-ink-800 to-ink-700 shadow-lg lg:order-2 lg:col-span-7">
+          <div className="relative order-1  overflow-hidden rounded-card border border-trust-blue/30 bg-linear-160 from-ink-900 via-ink-800 to-ink-700 shadow-lg lg:order-2 lg:col-span-7">
             <HoloGlobe
               markets={markets}
               activeIndex={active}

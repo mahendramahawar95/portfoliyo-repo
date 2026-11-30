@@ -5,7 +5,8 @@ import { useState } from "react";
 import SiteCard from "./SiteCard";
 import SitePreviewModal from "./SitePreviewModal";
 import { Site } from "../../types/site";
-import { Section } from "@repo/ui";
+import { Section } from "../shared/section/section";
+
 
 export default function SiteGallery({ sites }: { sites: Site[] }) {
   const [active, setActive] = useState<Site | null>(null);

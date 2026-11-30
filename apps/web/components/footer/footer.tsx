@@ -56,7 +56,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t w-full border-border bg-background rounded-xl ">
+    <footer className="border-t w-full border-border bg-white rounded-xl ">
       <div className="container  py-12">
         <div className="flex flex-col lg:flex-row gap-10">
           {/* Right: Subscribe - 30% */}
@@ -137,7 +137,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom: Copyright */}
-        <div className="mt-10 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-10 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-sm">
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} YourCompany. All rights reserved.
           </p>

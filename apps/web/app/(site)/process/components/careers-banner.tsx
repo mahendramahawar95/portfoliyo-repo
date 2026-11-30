@@ -1,10 +1,11 @@
 // apps/web/components/sections/careers-banner.tsx
-import type { CSSProperties, ReactNode } from "react";
-import Link from "next/link";
+import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@repo/ui/lib/cn";
 import Image from "next/image";
-import { Section } from "@repo/ui";
+import { Section } from "../../../../components/shared/section/section";
+import { SectionHeading } from "../../../../components/shared/section-heading/section-heading";
+import { Button } from "@repo/ui";
 
 type NodeTone = "blue" | "ink" | "orange";
 
@@ -46,12 +47,12 @@ export interface CareersBannerProps {
 /** Network drawn inside a 480 x 480 box. Index 0 is the center. */
 const nodes: ConstellationNode[] = [
   { x: 240, y: 240, r: 8, tone: "blue" },
-  { x: 120, y: 110, r: 5, tone: "ink" },
-  { x: 360, y: 95, r: 4.5, tone: "orange" },
-  { x: 395, y: 230, r: 5.5, tone: "blue" },
+  { x: 145, y: 110, r: 5, tone: "ink" },
+  { x: 313, y: 95, r: 4.5, tone: "orange" },
+  { x: 401, y: 230, r: 5.5, tone: "blue" },
   { x: 340, y: 370, r: 4, tone: "ink" },
   { x: 140, y: 365, r: 5, tone: "orange" },
-  { x: 85, y: 230, r: 4.5, tone: "blue" },
+  { x: 78, y: 230, r: 4.5, tone: "blue" },
 ];
 
 /** Pairs of node indexes to connect. */
@@ -62,9 +63,12 @@ const links: [number, number][] = [
   [0, 4],
   [0, 5],
   [0, 6],
-  [1, 2],
-  [3, 4],
-  [5, 6],
+  // [1, 2],
+  // [3, 4],
+  // [5, 6],
+  // [6, 1],
+  // [2, 3],
+  // [4, 5],
 ];
 
 const nodeFill: Record<NodeTone, string> = {
@@ -90,22 +94,17 @@ const defaultChips: BannerChip[] = [
 ];
 
 /** Sets the delay index used by the `stagger-item` utility. */
-const stagger = (index: number) => ({ "--stagger-index": index }) as CSSProperties;
-
-const linkBase =
-  "inline-flex items-center gap-2 rounded-button px-6 py-3 text-small font-semibold transition duration-300 ease-smooth hover:-translate-y-0.5";
 
 export function CareersBanner({
   badge = "Careers at FullstackDev",
   heading = (
     <>
-      Join Us in Building{" "}
-      <span className="font-bold italic text-trust-blue">Smarter</span> Digital
+      Join Us in Building{""}<br/>
+      <span className="font-bold italic text-trust-blue"> Smarter </span>  Digital
       Experiences
     </>
   ),
-  lead = "We create high-impact digital products -",
-  leadMuted = "and we are growing a team that thrives on learning, collaboration, and building what matters, with a focus on quality, ownership, and continuous growth.",
+  lead = "We create high-impact digital products - and we are growing a team that thrives on learning, collaboration, and building what matters, with a focus on quality, ownership, and continuous growth.",
   primaryCta = { label: "View openings", href: "#openings" },
   secondaryCta = { label: "Get in touch", href: "/contact" },
   image = { src: "/images/team-game.jpg", alt: "" },
@@ -113,58 +112,26 @@ export function CareersBanner({
   className,
 }: CareersBannerProps) {
   return (
-    <Section
-      aria-label={badge}
-      className={cn("relative z-1 pt-0", className)}
-    >
+    <Section aria-label={badge} className={cn("relative py-2xl lg:py-0", className)}>
       <div className="container">
-        <div className="grid items-center gap-2xl lg:grid-cols-2">
+        <div className="grid items-center lg:grid-cols-2">
           {/* Copy */}
           <div>
-            <span
-              style={stagger(0)}
-              className="stagger-item mb-md inline-flex items-center gap-2 rounded-pill bg-white px-4 py-2 shadow-sm"
-            >
-              <span className="size-2 rounded-pill bg-accent" aria-hidden="true" />
-              <span className="text-xs font-medium uppercase tracking-widest text-muted">
-                {badge}
-              </span>
-            </span>
+            <SectionHeading
+              heading={heading}
+              description={lead}
+              badge={badge}
+            />
 
-            <h1
-              style={stagger(1)}
-              className="stagger-item mb-md text-h1 font-bold tracking-tight text-primary-dark"
-            >
-              {heading}
-            </h1>
-
-            <p
-              style={stagger(2)}
-              className="stagger-item mb-lg  text-body-lg text-primary-dark"
-            >
-              {lead} <span className="text-content-secondary">{leadMuted}</span>
-            </p>
-
-            <div
-              style={stagger(3)}
-              className="stagger-item flex flex-wrap items-center gap-sm"
-            >
-              <Link
-                href={primaryCta.href}
-                className={cn(linkBase, "bg-primary text-background shadow-md")}
-              >
+            <div className="flex flex-wrap items-center gap-sm">
+              <Button variant={"primary"} className="text-background">
                 {primaryCta.label}
-              </Link>
-              <Link
-                href={secondaryCta.href}
-                className={cn(
-                  linkBase,
-                  "border border-primary-dark/20 text-primary-dark hover:bg-primary-dark/5",
-                )}
-              >
+                <ArrowRight className="size-icon" aria-hidden="true" />
+              </Button>
+              <Button variant={"primary"} className="text-background">
                 {secondaryCta.label}
-                <ArrowRight className="size-3 rtl:-scale-x-100" aria-hidden="true" />
-              </Link>
+                <ArrowRight className="size-icon" aria-hidden="true" />
+              </Button>
             </div>
           </div>
 
@@ -181,7 +148,7 @@ export function CareersBanner({
             <svg
               viewBox="0 0 480 480"
               fill="none"
-              className="absolute inset-0 size-full"
+              className="absolute inset-0 size-full z-10"
             >
               <g strokeWidth={1.2}>
                 {links.map(([from, to], i) => {
@@ -197,7 +164,7 @@ export function CareersBanner({
                       x2={b.x}
                       y2={b.y}
                       style={{ animationDelay: `${-i * 0.3}s` }}
-                      className="animate-dash-flow stroke-ink-900/12 [stroke-dasharray:4_6]"
+                      className="animate-dash-flow stroke-white [stroke-dasharray:4_6]"
                     />
                   );
                 })}

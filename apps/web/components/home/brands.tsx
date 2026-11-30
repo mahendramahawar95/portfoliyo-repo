@@ -1,26 +1,18 @@
-import { Badge, LogoMarquee, Section, SectionHeading } from "@repo/ui";
+import { LogoMarquee } from "@repo/ui";
+import { Section } from "../shared/section/section";
+import { SectionHeading } from "../shared/section-heading/section-heading";
 
 export default function Marquee() {
   return (
     <Section className="">
       <div className="container">
-        <div className="text-center">
-          <Badge className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ">
-            <span
-              className="size-2 rounded-full bg-accent"
-              aria-hidden="true"
-            />
-            <span className="text-xs font-medium uppercase tracking-widest text-muted">
-              Trusted Partners
-            </span>
-          </Badge>
+        <div className="text-center">          
           <SectionHeading
+            badge="Trusted Partners"
             align="center"
             descClass="text-h5"
-            heading=""
+            className="gap-0"
             description="We partner with visionary brands across diverse industries - from e-commerce and healthcare to fintech and real estate. Leading companies trust Fullstack web to shape their digital future."
-            headingClass="mb-4 mt-4 font-bold tracking-tight text-primary-dark max-w-[738px]"
-            className="mb-0"
           />
         </div>
         <div className="mx-auto max-w-default">

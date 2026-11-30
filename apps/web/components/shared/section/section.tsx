@@ -1,4 +1,5 @@
-import { cn } from "../../lib/cn";
+
+import { cn } from "@repo/ui/lib/cn";
 import { HTMLAttributes } from "react";
 
 interface SectionGradient {

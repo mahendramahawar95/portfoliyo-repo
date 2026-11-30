@@ -1,0 +1,1 @@
+{"version":3,"file":"impactdelivery.d.ts","sourceRoot":"","sources":["impactdelivery.tsx"],"names":[],"mappings":"AAIA,MAAM,WAAW,UAAU;IACzB,KAAK,EAAE,MAAM,CAAC;IACd,KAAK,EAAE,MAAM,CAAC;IACd,WAAW,EAAE,MAAM,CAAC;CACrB;AAED,UAAU,mBAAmB;IAC3B,KAAK,CAAC,EAAE,UAAU,EAAE,CAAC;IACrB,SAAS,CAAC,EAAE,MAAM,CAAC;CACpB;AAoBD,wBAAgB,cAAc,CAAC,EAAE,KAAoB,EAAE,EAAE,mBAAmB,+BAuC3E"}

@@ -1,8 +1,8 @@
 // apps/web/components/sections/about-content.tsx
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@repo/ui/lib/cn";
-import { Section } from "@repo/ui";
 import Image from "next/image";
+import { Section } from "../../../../components/shared/section/section";
 
 type Tone = "navy" | "cyan" | "orange";
 
@@ -92,7 +92,7 @@ function MetricCard({ metric, index }: { metric: AboutMetric; index: number }) {
       role="listitem"
       style={stagger(index)}
       className={cn(
-        "stagger-item relative flex flex-col justify-end gap-1.8 overflow-hidden rounded-card border p-lg transition duration-350 ease-smooth hover:-translate-y-1 hover:shadow-lg",
+        "stagger-item relative flex flex-col justify-end gap-xs overflow-hidden rounded-card border p-lg transition duration-350 ease-smooth hover:-translate-y-1 hover:shadow-lg",
         tone.card,
       )}
     >
@@ -159,7 +159,7 @@ export function AboutContent({
           <p className="text-lg text-content-secondary">{lede}</p>
         </div>
 
-        <div className="mx-auto grid items-stretch gap-lg lg:w-11/12 lg:grid-cols-12">
+        <div className="mx-auto grid items-stretch gap-md lg:w-11/12 lg:grid-cols-12">
           {/* Image with overlay text */}
           <div className="relative min-h-80 animate-fade-up overflow-hidden rounded-card lg:col-span-5 lg:min-h-0">
             {/* Plain img: swap for next/image once the image source is final */}
@@ -177,7 +177,7 @@ export function AboutContent({
           </div>
 
           {/* Intro and metrics */}
-          <div className="flex animate-fade-up flex-col justify-between gap-lg [animation-delay:60ms] lg:col-span-7">
+          <div className="flex animate-fade-up flex-col justify-between gap-md [animation-delay:60ms] lg:col-span-7">
             <div className="space-y-md text-body text-content-secondary stagger-item relative flex flex-col bg-white justify-end gap-1.8 overflow-hidden rounded-card border-border p-lg transition duration-350 ease-smooth hover:-translate-y-1 hover:shadow-lg">
               {paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -185,9 +185,9 @@ export function AboutContent({
             </div>
 
             {featured && (
-              <div role="list" className="grid gap-sm sm:grid-cols-2">
+              <div role="list" className="grid gap-md sm:grid-cols-2">
                 <MetricCard metric={featured} index={0} />
-                <div className="grid gap-sm">
+                <div className="grid gap-md">
                   {rest.map((metric, i) => (
                     <MetricCard key={metric.label} metric={metric} index={i + 1} />
                   ))}

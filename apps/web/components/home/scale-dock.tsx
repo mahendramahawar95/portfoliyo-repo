@@ -2,9 +2,8 @@
 "use client";
 
 import { useState } from "react";
-import { SectionHeading } from "../../../../packages/ui/src/components/section-heading/section-heading";
-import { Badge } from "../../../../packages/ui/src/components/badge/badge";
-import { Section } from "../../../../packages/ui/src/components/section/section";
+import { SectionHeading } from "../shared/section-heading/section-heading";
+import { Section } from "../shared/section/section";
 
 type Tone = "design" | "growth" | "ai";
 
@@ -79,22 +78,13 @@ export function ScaleDock() {
     <Section className="">
       <div className="container">
         <div className="text-center">
-          <Badge className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ">
-            <span
-              className="size-2 rounded-full bg-accent"
-              aria-hidden="true"
-            />
-            <span className="text-xs font-medium uppercase tracking-widest text-muted">
-              Product Engineering
-            </span>
-          </Badge>
+
           <SectionHeading
+            badge="Product Engineering"
             align="center"
-            descClass=""
-            heading="Digital products engineered to scale."
+            descClass="max-w-200"
+            heading="Digital products engineered to scale"
             description="From concept to launch and beyond, Fullstack combines design, engineering, and AI to build fast, reliable, and future-ready software."
-            headingClass="mb-4 mt-4 font-bold tracking-tight text-primary-dark max-w-[738px]"
-            className="mb-3xl"
           />
         </div>
         <div className="mx-auto max-w-default">
@@ -104,7 +94,7 @@ export function ScaleDock() {
             onBlur={(e) => {
               if (!e.currentTarget.contains(e.relatedTarget)) setHovered(null);
             }}
-            className="flex flex-col gap-3 md:flex-row md:gap-4"
+            className="flex flex-col gap-md md:flex-row "
           >
             {panels.map((panel, i) => {
               const isOpen = open === i;

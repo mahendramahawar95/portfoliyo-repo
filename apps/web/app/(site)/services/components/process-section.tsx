@@ -1,8 +1,9 @@
 // apps/web/components/sections/process-section.tsx
 import type { ReactNode } from "react";
 import { Code2, Compass, PenTool, Rocket, ChevronRight } from "lucide-react";
-import { Badge, Section, SectionHeading } from "@repo/ui";
 import { cn } from "@repo/ui/lib/cn";
+import { Section } from "../../../../components/shared/section/section";
+import { SectionHeading } from "../../../../components/shared/section-heading/section-heading";
 
 type Tone = "cyan" | "soft" | "navy" | "orange";
 
@@ -94,9 +95,8 @@ const tones: Record<
 
 export function ProcessSection({
   badge = "How It Works",
-  heading = (<div className="">From Idea to Launch -
-<span className="text-secondary block dot-after">A Clear Path Forward</span> </div>),
-  description,
+  heading = (<>From Idea to Launch -
+<span className="text-secondary"> <br/>A Clear Path Forward</span> </>),
   intro = "Every project follows a proven, transparent process. No surprises - just consistent delivery from the first conversation to the final deployment.",
   steps = defaultSteps,
   className,
@@ -104,30 +104,15 @@ export function ProcessSection({
   return (
     <Section className={cn("text-ink-900", className)}>
       <div className="container">
-      <div className="mx-auto max-w-default">
-        <div className="mb-xl grid items-end gap-md lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Badge className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm">
-              <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
-              <span className="text-xs font-medium uppercase tracking-widest text-muted">
-                {badge}
-              </span>
-            </Badge>
-
+    
             <SectionHeading
               align="left"
-              descClass="text-left"
+              flexRow={true}
               heading={heading}
-              description={description}
-              headingClass="m-0 font-bold tracking-tight text-primary-dark"
-              className="mb-0 mt-4"
+              description={intro}
+              badge={badge}
             />
-          </div>
-
-          <p className="text-lg text-content-secondary lg:col-span-4 lg:col-start-9">
-            {intro}
-          </p>
-        </div>
+      
 
         {/* Track: the 1px gap shows the divider lines between cells */}
         <ol
@@ -187,7 +172,7 @@ export function ProcessSection({
                   <h3 className="mb-2 mt-2 text-h5 font-semibold tracking-tight">
                     {step.title}
                   </h3>
-                  <p className={cn("text-small leading-relaxed", tone.desc)}>
+                  <p className={cn("text-sm leading-relaxed", tone.desc)}>
                     {step.description}
                   </p>
                 </div>
@@ -196,7 +181,7 @@ export function ProcessSection({
           })}
         </ol>
       </div>
-      </div>
+   
     </Section>
   );
 }

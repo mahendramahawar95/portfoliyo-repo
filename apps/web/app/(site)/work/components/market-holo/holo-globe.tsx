@@ -464,7 +464,7 @@ export function HoloGlobe({
   const tooltipMarket = tooltip ? markets[tooltip.index] : null;
 
   return (
-    <div className={["relative pt-6", className].filter(Boolean).join(" ")}>
+    <div className={["relative lg:pt-sm", className].filter(Boolean).join(" ")}>
       <canvas
         ref={canvasRef}
         role="img"

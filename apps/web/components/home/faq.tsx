@@ -2,10 +2,10 @@
 "use client";
 
 import { useId, useState } from "react";
-import { SectionHeading } from "../../../../packages/ui/src/components/section-heading/section-heading";
-import { Badge } from "../../../../packages/ui/src/components/badge/badge";
-import { Section } from "../../../../packages/ui/src/components/section/section";
+import { SectionHeading } from "../shared/section-heading/section-heading";
 import { ArrowRight } from "lucide-react";
+import { Section } from "../shared/section/section";
+
 
 interface FaqItem {
   question: string;
@@ -49,26 +49,18 @@ export function Faq({ items = defaultFaqs }: { items?: FaqItem[] }) {
     <Section className="">
       <div className="container">
         <div className="text-center">
-          <Badge className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ">
-            <span
-              className="size-2 rounded-full bg-accent"
-              aria-hidden="true"
-            />
-            <span className="text-xs font-medium uppercase tracking-widest text-muted">
-              Faq
-            </span>
-          </Badge>
+
           <SectionHeading
+            badge="Faq"
             align="center"
-            descClass=""
-            heading="Questions we hear often."
+            heading="Questions we hear often"
             description="Straight answers on how we partner, build, and ship - so you know what working with Fullstack looks like."
-            headingClass="mb-4 mt-4 font-bold tracking-tight text-primary-dark max-w-[738px]"
-            className="mb-3xl"
+            headingClass="max-w-[738px]"
+         
           />
         </div>
         <div className="">
-          <div className=" flex flex-col gap-3">
+          <div className=" flex flex-col gap-md">
             {items.map((item, i) => {
               const isOpen = open === i;
               const buttonId = `${baseId}-button-${i}`;
@@ -94,7 +86,7 @@ export function Faq({ items = defaultFaqs }: { items?: FaqItem[] }) {
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => setOpen(isOpen ? null : i)}
-                      className="flex w-full cursor-pointer items-center gap-4 px-5 py-4 text-start"
+                      className="flex w-full cursor-pointer items-center gap-sm px-5 py-4 text-start"
                     >
                       <span
                         aria-hidden="true"

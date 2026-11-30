@@ -2,7 +2,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { cn } from "@repo/ui/lib/cn";
-import { Section } from "@repo/ui";
+import { Section } from "../../../../components/shared/section/section";
 
 type PhaseTone = "blue" | "muted" | "orange";
 
@@ -108,7 +108,7 @@ export function AboutCapRail({
       <div className="container">
         <div className="mx-auto grid gap-xl lg:w-11/12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
           {/* Lead */}
-          <aside className="animate-fade-up relative flex p-sm gap-0.8 overflow-x-auto max-lg:min-w-0 max-lg:flex-1 max-lg:rounded-[0.85rem] max-lg:scrollbar-none lg:sticky lg:top-25 lg:max-h-[calc(100vh-7rem)] lg:flex-col lg:self-start lg:overflow-y-auto lg:overflow-x-visible lg:rounded-s-panel">
+          <aside className="animate-fade-up relative flex p-sm gap-0.8  scrollbar-none lg:sticky lg:top-25  flex-col lg:self-start lg:overflow-y-auto ">
             <span className="mb-md inline-flex w-fit items-center gap-2 rounded-pill bg-white px-4 py-2 shadow-sm">
               <span className="size-2 rounded-pill bg-accent" aria-hidden="true" />
               <span className="text-xs font-medium uppercase tracking-widest text-muted">
@@ -155,7 +155,7 @@ export function AboutCapRail({
                       key={item.title}
                       role="listitem"
                       style={stagger(number - 1)}
-                      className="group p-lg stagger-item relative -mx-3.4 grid grid-cols-[3.25rem_1fr] items-start gap-4 rounded-card overflow-hidden border-b border-ink-900/16 py-4.6 pe-4 ps-3.4 transition duration-300 before:absolute before:inset-y-0 before:start-0 before:w-0.75 before:rounded-s-lg before:bg-trust-blue before:opacity-0 before:transition-opacity before:duration-300 hover:border-b-transparent hover:bg-linear-105 hover:from-trust-blue/6 hover:to-white/45 hover:before:opacity-100 rtl:hover:bg-linear-255"
+                      className="group p-lg stagger-item relative -mx-3.4 grid grid-cols-[3.25rem_1fr] items-start gap-sm rounded-card overflow-hidden border-b border-ink-900/16 py-4.6 pe-4 ps-3.4 transition duration-300 before:absolute before:inset-y-0 before:start-0 before:w-0.75 before:rounded-s-lg before:bg-trust-blue before:opacity-0 before:transition-opacity before:duration-300 hover:border-b-transparent hover:bg-linear-105 hover:from-trust-blue/6 hover:to-white/45 hover:before:opacity-100 rtl:hover:bg-linear-255"
                     >
                       <span
                         aria-hidden="true"

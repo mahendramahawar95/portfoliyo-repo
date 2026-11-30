@@ -1,0 +1,22 @@
+@media (max-width: 700px) {
+  .circle-bolloon {
+  max-width: 350px;
+  }
+}
+
+ @media (max-width: 600px) {
+  .circle-bolloon {
+  max-width: 300px;
+  }
+}
+
+ @media (max-width: 480px) {
+  .circle-bolloon {
+  max-width: 200px;
+  }
+}
+ @media (max-width: 375px) {
+  .circle-bolloon {
+  max-width: 170px;
+  }
+}

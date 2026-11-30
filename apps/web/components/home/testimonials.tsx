@@ -1,18 +1,17 @@
 "use client";
 import {
-  Badge,
   Carousel,
   CarouselAutoplayToggle,
   CarouselContent,
   CarouselDots,
   CarouselItem,
-  Section,
-  SectionHeading,
   useCarousel,
 } from "@repo/ui";
 
 import Image from "next/image";
 import TiltCard from "../animations/TiltCard";
+import { Section } from "../shared/section/section";
+import { SectionHeading } from "../shared/section-heading/section-heading";
 
 type Testimonial = {
   description: string;
@@ -166,19 +165,12 @@ export default function Testimomials({
       className=" bg-transparent overflow-hidden"
     >
       <div className="text-center">
-        <Badge className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ">
-          <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
-          <span className="text-xs font-medium uppercase tracking-widest text-muted">
-            Our Services
-          </span>
-        </Badge>
+
         <SectionHeading
+         badge="Product Engineering"
           align="center"
-          descClass=""
           heading="Solutions Rooted in Design, Powered by AI"
           description="We blend design, engineering, and AI to build digital products that scale."
-          headingClass="mb-4 mt-4 font-bold tracking-tight text-primary-dark max-w-[738px]"
-          className="mb-0"
         />
       </div>
 
@@ -190,7 +182,7 @@ export default function Testimomials({
           {slides.map((t, index) => (
             <CarouselItem
               key={`${t.name}-${index}`}
-              className="basis-[50.380%] sm:basis-[28.380%] lg:basis-[22.380%] pl-0 "
+              className="basis-[54.380%] sm:basis-[28.380%] lg:basis-[22.380%] pl-0 "
             >
               <CoverflowSlide index={index} total={slides.length}>
                 <TiltCard className="tilt-card p-0 w-full rounded-3xl">
