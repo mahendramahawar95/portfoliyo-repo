@@ -2,7 +2,6 @@
   "name": "with-tailwind",
   "private": true,
   "scripts": {
-    "typecheck": "turbo run typecheck",
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
@@ -11,8 +10,6 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
     "pnpm": "12.6.0",
     "prettier": "3.9.9",
     "prettier-plugin-tailwindcss": "0.8.1",
@@ -23,11 +20,16 @@
     "node": ">=24"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx,mjs,cjs}": [
+    "*.{js,jsx,ts,tsx}": [
       "prettier --write"
     ],
-    "*.{json,md,mdx,yml,yaml,css,scss}": [
+    "*.{json,md,mdx,css,scss,yml,yaml}": [
       "prettier --write"
     ]
+  },
+  "dependencies": {
+    "eslint": "^10.16.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3"
   }
 }
