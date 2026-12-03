@@ -19,7 +19,7 @@ export default function Banner() {
         {/* Left column — copy + CTAs */}
         <div className="flex flex-col items-start">
           {/* <Badge className="inline-flex items-center rounded-xs text-primary p-2 text-md font-bold bg-white">
-            <Activity className="size-icon" aria-hidden="true" /> Fast treatment
+            <Activity className="size-4" aria-hidden="true" /> Fast treatment
           </Badge> */}
           <span className="block text-sm uppercase font  mt-0 font-semibold  text-primary ">
             hello, I'am
@@ -40,9 +40,9 @@ export default function Banner() {
           <div className="mt-sm flex flex-wrap items-center gap-sm">
             <Button variant={"primary"} className="text-background">
               Book an Appointment
-              <ArrowRight className="size-icon" aria-hidden="true" />
+              <ArrowRight className="size-4" aria-hidden="true" />
             </Button>
-            {/* <Button className="text-background" variant="primary" href="#book">Book an Appointment  <ArrowRight className="size-icon" aria-hidden="true" /></Button> */}
+            {/* <Button className="text-background" variant="primary" href="#book">Book an Appointment  <ArrowRight className="size-4" aria-hidden="true" /></Button> */}
             <Button variant={"outline"}>Explore Departments</Button>
           </div>
 

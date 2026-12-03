@@ -44,11 +44,11 @@ const defaultActions = (
   <>
     <Button variant="primary" className="text-background sm:w-fit w-full">
       Explore AI @ FullstackDev
-      <ArrowRight className="size-icon" aria-hidden="true" />
+      <ArrowRight className="size-4" aria-hidden="true" />
     </Button>
     <Button variant="primary" className="text-background sm:w-fit w-full">
       Talk to an engineer
-      <ArrowRight className="size-icon" aria-hidden="true" />
+      <ArrowRight className="size-4" aria-hidden="true" />
     </Button>
   </>
 );
@@ -70,7 +70,7 @@ export function AiSection({
   return (
     <Section
       className={cn(
-        "relative overflow-hidden bg-linear-155 from-ink-900 from-0% via-ink-850 via-42% to-ink-750 py-ai-section text-ice",
+        "relative overflow-hidden bg-linear-155 from-ink-900 from-0% via-ink-850 via-42% to-ink-750 text-ice",
         className,
       )}
     >

@@ -42,7 +42,7 @@ export function PreFooter({
   cta = (
     <Button variant="primary" className="text-background">
       Build with fullstackdev
-      <ArrowRight className="size-icon" aria-hidden="true" />
+      <ArrowRight className="size-4" aria-hidden="true" />
     </Button>
   ),
   statsTitle = "Impact by the Numbers",

@@ -2,178 +2,17 @@
 @source "../../../packages/ui/src/**/*.{ts,tsx}";
 
 @theme {
-  /* culture cards */
-    --shadow-culture-card: 0 1px 2px rgb(0 27 41 / 0.06), 0 10px 28px -12px rgb(0 27 41 / 0.16);
-  /* culture cards */
-    /* Careers banner */
-  --shadow-portrait: 0 1px 2px rgb(0 27 41 / 0.06), 0 18px 48px -12px rgb(0 27 41 / 0.28);
-  --shadow-chip: 0 1px 2px rgb(0 27 41 / 0.06), 0 12px 28px rgb(0 27 41 / 0.12);
-
-  --animate-node-pulse: node-pulse 3.2s ease-in-out infinite;
-  --animate-dash-flow: dash-flow 2.4s linear infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-float-slow: float 9s ease-in-out infinite;
-
-   /* Careers banner */
-  /* globe start css */
-    --animate-scan: scan 8s linear infinite;
-  /* globe and css */
-  /* work about us */
-  --text-metric: clamp(2.25rem, 4vw, 3.25rem);
-  /* work about us */
-  /* service orbit ai section  */
- --color-ink-950: oklch(0.145 0.029 231);  /* #000c14 */
-  --color-ink-850: oklch(0.249 0.051 234);  /* #012536 */
-  --color-ink-750: oklch(0.308 0.060 230);  /* #023548 */
-  --color-ice: oklch(0.965 0.019 235);      /* #e8f6ff */
-  --color-sky-glow: oklch(0.828 0.111 230); /* #7dd3fc */
-
-  --color-section-first: oklch(0.98 0.015 275);
-
-    /* AI section */
-  --spacing-ai-section: clamp(3.5rem, 7vw, 5.5rem);
-  --radius-cap: 0.9rem;
-  --shadow-signal: 0 12px 28px rgb(0 0 0 / 0.28);
-  --shadow-orb:
-    0 0 60px rgb(3 167 255 / 0.35),
-    inset 0 0 30px rgb(125 211 252 / 0.15);
-  --shadow-dot-blue: 0 0 12px rgb(3 167 255 / 0.85);
-  --shadow-dot-orange: 0 0 12px rgb(255 115 0 / 0.85);
-
-  /* Animations used by the sections */
-  --animate-orbit: orbit var(--orbit-duration, 40s) linear infinite;
-  --animate-orbit-counter: orbit-counter var(--orbit-duration, 40s) linear infinite;
-  --animate-fade-up: fade-up 0.7s ease-out both;
-  --animate-glow: glow 3s ease-in-out infinite;
-  /* service ai end */
-
-    /* Orbit center */
-  --spacing-orbit-center: clamp(150px, 21vw, 228px);
-  --shadow-orbit-dot: 0 0 0 5px rgb(3 167 255 / 0.2), 0 0 22px var(--color-trust-blue);
-  --background-image-orbit-center: radial-gradient(
-    circle at 36% 28%,
-    rgb(255 255 255 / 0.92),
-    rgb(101 219 241 / 0.48) 45%,
-    rgb(39 172 223 / 0.18)
-  );
-    /* Orbit center */
-
-  /* work page */
-    --animate-drop-float: drop-float 5s ease-in-out infinite;
-  /* work page */
-
-    /* AI practice tags */
-  --color-tag-cyan: oklch(0.8 0.11 220);   /* #5ec8f0 */
-  --color-tag-navy: oklch(0.82 0.09 275);  /* #b8c4ff */
-
-    /* AI spotlight (dark) tabs*/
-  --color-electric: oklch(0.6 0.22 285);           /* #7f5dff, third tone */
-  --color-trust-orange-soft: oklch(0.77 0.16 55);  /* #ff9a4a, active tab number */
-
-  --shadow-spotlight:
-    0 24px 48px rgb(0 0 0 / 0.28),
-    inset 0 1px 0 rgb(255 255 255 / 0.08);
-
-  --animate-fade-in: fade-in 0.5s ease-out both;
-    /* AI spotlight (dark) tabs*/
-
-  /* Tech stack section */
-  --background-image-tech-atlas:
-    linear-gradient(180deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.42)),
-    radial-gradient(ellipse 50% 40% at 90% 0%, rgb(3 167 255 / 0.06), transparent 60%);
-     /* Tech stack section */
-
-    /* Process section */
-  --shadow-process: 0 14px 40px rgb(0 27 41 / 0.05);
-  --shadow-connector: 0 6px 18px rgb(3 167 255 / 0.35);
-  --background-image-grid-blue:
-    linear-gradient(rgb(3 167 255 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(3 167 255 / 0.06) 1px, transparent 1px);
-     /* Process section */
-
-  /* How we work section */
-  --background-image-section-workflow:
-    radial-gradient(ellipse 45% 50% at 50% 55%, rgb(3 167 255 / 0.12), transparent 65%),
-    linear-gradient(165deg, #001b29 0%, #012233 50%, #001820 100%);
-
-  --font-display: var(--font-bricolage), Arial, Helvetica, sans-serif;
-  /* How we work section */
-  /* ================================
-     FONTS
-  ================================= */
---animate-marquee: marquee 30s linear infinite;
- --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-
-
-  /* ================================
-     ORBIT ANIMATION
-  ================================= */
-
-  --animate-orbit-move: orbit-move 24s linear infinite;
-  --animate-orbit-depth: orbit-depth 24s linear infinite;
-
-  --shadow-orbit-center:
-    0 0 35px rgb(3 167 255 / 0.18),
-    inset 0 0 30px rgb(3 167 255 / 0.1);
-
-  --color-orbit-ring: rgb(3 167 255 / 0.2);
-
-  --font-heading: var(--font-manrope), Arial, Helvetica, sans-serif;
-  --font-body: var(--font-manrope), Arial, Helvetica, sans-serif;
-
-  /* ================================
-     BRAND COLORS
-  ================================= */
-
-  /* navbar */
-
-    --animate-fade-in-right: fade-in-right 0.9s ease-in-out 1;
-
-  --shadow-navbar: 0 4px 10px rgb(0 0 0 / 0.2);
-  --animate-fade-in-down: fade-in-right 0.9s ease-in-out 1;
-
-   /* Billboard sizing */
-  --spacing-billboard-y: clamp(2rem, 5vw, 3.5rem);
-  --spacing-billboard-x: clamp(1.5rem, 4vw, 3.25rem);
-  --text-watermark: clamp(6rem, 20vw, 17rem);
-
-  /* CTA ring */
-  --drop-shadow-cta: 0 0 12px rgb(3 167 255 / 0.32);
-  --background-image-flow-conic: conic-gradient(
-    from 0deg,
-    #ff7300 0%,
-    #03a7ff 18%,
-    #7dd3fc 32%,
-    #fff 42%,
-    #03a7ff 55%,
-    #ff7300 72%,
-    #03a7ff 88%,
-    #ff7300 100%
-  );
-  --animate-flow-spin: flow-spin 2.75s linear infinite;
-
-  /* Background grid */
-  --background-image-grid-lines:
-    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-
-  /* block quote css */
-
-   --shadow-tcard: 0 10px 32px rgb(0 27 41 / 0.05);
-  --shadow-tcard-orange: 0 12px 36px rgb(255 115 0 / 0.09);
-  --shadow-tcard-cyan: 0 12px 36px rgb(3 167 255 / 0.1);
-
-   --color-primary:     oklch(0.71 0.19 47.88);
+  --color-primary: oklch(0.71 0.19 47.88);
   --color-primary-dark: oklch(0.209 0.044 234);
-  --color-surface:      oklch(0.967 0 0);
-  --color-secondary:   oklch(0.7 0.17 243.44);
-  --color-border:       oklch(0.922 0 0);
+  --color-surface: oklch(0.967 0 0);
+  --color-secondary: oklch(0.7 0.17 243.44);
+  --color-border: oklch(0.922 0 0);
   --color-para: oklch(0.51 0 0);
-  --color-primary-light: oklch(0.70 0.16 285);
+  --color-primary-light: oklch(0.7 0.16 285);
   --color-primary-soft: oklch(0.94 0.04 285);
-  --color-fade:oklch(0.21 0.04 234.02 / 0.55);
-  --color-fade-second:oklch(0.21 0.04 234.02 / 0.78);
-  --color-dark-bg:oklch(0.21 0.04 234.02);
+  --color-fade: oklch(0.21 0.04 234.02 / 0.55);
+  --color-fade-second: oklch(0.21 0.04 234.02 / 0.78);
+  --color-dark-bg: oklch(0.21 0.04 234.02);
 
   --color-secondary-light: oklch(0.85 0.08 240);
 
@@ -201,7 +40,7 @@
   --color-border-strong: oklch(0.85 0.04 270);
   --color-overlay: oklch(0 0 0 / 0.4);
 
-    /* Trust section colors (exact hex, original CSS wale) */
+  /* Trust section colors (exact hex, original CSS wale) */
   --color-trust-blue: #03a7ff;
   --color-trust-blue-dark: #0284c7;
   --color-trust-orange: #ff7300;
@@ -209,6 +48,176 @@
   --color-ink-900: #001b29;
   --color-ink-800: #012a3d;
   --color-ink-700: #034058;
+
+  /* culture cards */
+  --shadow-culture-card:
+    0 1px 2px rgb(0 27 41 / 0.06), 0 10px 28px -12px rgb(0 27 41 / 0.16);
+  /* culture cards */
+  /* Careers banner */
+  --shadow-portrait:
+    0 1px 2px rgb(0 27 41 / 0.06), 0 18px 48px -12px rgb(0 27 41 / 0.28);
+  --shadow-chip: 0 1px 2px rgb(0 27 41 / 0.06), 0 12px 28px rgb(0 27 41 / 0.12);
+
+  --animate-node-pulse: node-pulse 3.2s ease-in-out infinite;
+  --animate-dash-flow: dash-flow 2.4s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+
+  /* Careers banner */
+  /* globe start css */
+  --animate-scan: scan 8s linear infinite;
+  /* globe and css */
+  /* work about us */
+  --text-metric: clamp(2.25rem, 4vw, 3.25rem);
+  /* work about us */
+  /* service orbit ai section  */
+  --color-ink-950: oklch(0.145 0.029 231); /* #000c14 */
+  --color-ink-850: oklch(0.249 0.051 234); /* #012536 */
+  --color-ink-750: oklch(0.308 0.06 230); /* #023548 */
+  --color-ice: oklch(0.965 0.019 235); /* #e8f6ff */
+  --color-sky-glow: oklch(0.828 0.111 230); /* #7dd3fc */
+
+  --color-section-first: oklch(0.98 0.015 275);
+
+  /* AI section */
+
+  --shadow-signal: 0 12px 28px rgb(0 0 0 / 0.28);
+  --shadow-orb:
+    0 0 60px rgb(3 167 255 / 0.35), inset 0 0 30px rgb(125 211 252 / 0.15);
+  --shadow-dot-blue: 0 0 12px rgb(3 167 255 / 0.85);
+  --shadow-dot-orange: 0 0 12px rgb(255 115 0 / 0.85);
+
+  /* Animations used by the sections */
+  --animate-orbit: orbit var(--orbit-duration, 40s) linear infinite;
+  --animate-orbit-counter: orbit-counter var(--orbit-duration, 40s) linear
+    infinite;
+  --animate-fade-up: fade-up 0.7s ease-out both;
+  --animate-glow: glow 3s ease-in-out infinite;
+  /* service ai end */
+
+  /* Orbit center */
+  --spacing-orbit-center: clamp(150px, 21vw, 228px);
+  --shadow-orbit-dot:
+    0 0 0 5px rgb(3 167 255 / 0.2), 0 0 22px var(--color-trust-blue);
+  --background-image-orbit-center: radial-gradient(
+    circle at 36% 28%,
+    rgb(255 255 255 / 0.92),
+    rgb(101 219 241 / 0.48) 45%,
+    rgb(39 172 223 / 0.18)
+  );
+  /* Orbit center */
+
+  /* work page */
+  --animate-drop-float: drop-float 5s ease-in-out infinite;
+  /* work page */
+
+  /* AI practice tags */
+  --color-tag-cyan: oklch(0.8 0.11 220); /* #5ec8f0 */
+  --color-tag-navy: oklch(0.82 0.09 275); /* #b8c4ff */
+
+  /* AI spotlight (dark) tabs*/
+  --color-electric: oklch(0.6 0.22 285); /* #7f5dff, third tone */
+  --color-trust-orange-soft: oklch(
+    0.77 0.16 55
+  ); /* #ff9a4a, active tab number */
+
+  --shadow-spotlight:
+    0 24px 48px rgb(0 0 0 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.08);
+
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  /* AI spotlight (dark) tabs*/
+
+  /* Tech stack section */
+  --background-image-tech-atlas:
+    linear-gradient(180deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.42)),
+    radial-gradient(
+      ellipse 50% 40% at 90% 0%,
+      rgb(3 167 255 / 0.06),
+      transparent 60%
+    );
+  /* Tech stack section */
+
+  /* Process section */
+  --shadow-process: 0 14px 40px rgb(0 27 41 / 0.05);
+  --shadow-connector: 0 6px 18px rgb(3 167 255 / 0.35);
+  --background-image-grid-blue:
+    linear-gradient(rgb(3 167 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(3 167 255 / 0.06) 1px, transparent 1px);
+  /* Process section */
+
+  /* How we work section */
+  --background-image-section-workflow:
+    radial-gradient(
+      ellipse 45% 50% at 50% 55%,
+      rgb(3 167 255 / 0.12),
+      transparent 65%
+    ),
+    linear-gradient(165deg, #001b29 0%, #012233 50%, #001820 100%);
+
+  --font-display: var(--font-bricolage), Arial, Helvetica, sans-serif;
+  /* How we work section */
+  /* ================================
+     FONTS
+  ================================= */
+  --animate-marquee: marquee 30s linear infinite;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ================================
+     ORBIT ANIMATION
+  ================================= */
+
+  --animate-orbit-move: orbit-move 24s linear infinite;
+  --animate-orbit-depth: orbit-depth 24s linear infinite;
+
+  --shadow-orbit-center:
+    0 0 35px rgb(3 167 255 / 0.18), inset 0 0 30px rgb(3 167 255 / 0.1);
+
+  --color-orbit-ring: rgb(3 167 255 / 0.2);
+
+  --font-heading: var(--font-manrope), Arial, Helvetica, sans-serif;
+  --font-body: var(--font-manrope), Arial, Helvetica, sans-serif;
+
+  /* ================================
+     BRAND COLORS
+  ================================= */
+
+  /* navbar */
+
+  --animate-fade-in-right: fade-in-right 0.9s ease-in-out 1;
+
+  --shadow-navbar: 0 4px 10px rgb(0 0 0 / 0.2);
+  --animate-fade-in-down: fade-in-right 0.9s ease-in-out 1;
+
+  /* Billboard sizing */
+  --spacing-billboard-y: clamp(2rem, 5vw, 3.5rem);
+  --spacing-billboard-x: clamp(1.5rem, 4vw, 3.25rem);
+  --text-watermark: clamp(6rem, 20vw, 17rem);
+
+  /* CTA ring */
+  --drop-shadow-cta: 0 0 12px rgb(3 167 255 / 0.32);
+  --background-image-flow-conic: conic-gradient(
+    from 0deg,
+    #ff7300 0%,
+    #03a7ff 18%,
+    #7dd3fc 32%,
+    #fff 42%,
+    #03a7ff 55%,
+    #ff7300 72%,
+    #03a7ff 88%,
+    #ff7300 100%
+  );
+  --animate-flow-spin: flow-spin 2.75s linear infinite;
+
+  /* Background grid */
+  --background-image-grid-lines:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+
+  /* block quote css */
+
+  --shadow-tcard: 0 10px 32px rgb(0 27 41 / 0.05);
+  --shadow-tcard-orange: 0 12px 36px rgb(255 115 0 / 0.09);
+  --shadow-tcard-cyan: 0 12px 36px rgb(3 167 255 / 0.1);
 
   /* Panel size */
   --radius-panel: 1.35rem;
@@ -232,21 +241,19 @@
   ================================= */
 
   --shadow-card-soft:
-    0 1px 2px oklch(0 0 0 / 0.03),
-    0 8px 20px oklch(0.35 0.08 277 / 0.05),
+    0 1px 2px oklch(0 0 0 / 0.03), 0 8px 20px oklch(0.35 0.08 277 / 0.05),
     0 24px 48px oklch(0.35 0.08 277 / 0.04);
 
   --shadow-card: 0 10px 30px oklch(0.35 0.08 277 / 0.08);
   --shadow-glass: 0 8px 32px oklch(0.35 0.08 277 / 0.07);
-  --shadow-glow: 0 0 35px oklch(0.70 0.15 285 / 0.25);
+  --shadow-glow: 0 0 35px oklch(0.7 0.15 285 / 0.25);
 
   --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.05);
   --shadow-md: 0 4px 12px oklch(0 0 0 / 0.07);
-  --shadow-lg: 0 12px 28px oklch(0 0 0 / 0.10);
+  --shadow-lg: 0 12px 28px oklch(0 0 0 / 0.1);
 
   --shadow-header:
-    0 1px 3px oklch(0 0 0 / 0.04),
-    0 4px 16px oklch(0.35 0.08 277 / 0.05);
+    0 1px 3px oklch(0 0 0 / 0.04), 0 4px 16px oklch(0.35 0.08 277 / 0.05);
 
   /* ================================
      RADIUS
@@ -307,70 +314,119 @@
 
   /* Keyframes for reusable Tailwind animation utilities */
   @keyframes node-pulse {
-    0%, 100% { transform: scale(1);   opacity: 0.6; }
-    50%      { transform: scale(1.5); opacity: 1; }
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    50% {
+      transform: scale(1.5);
+      opacity: 1;
+    }
   }
 
   @keyframes dash-flow {
-    to { stroke-dashoffset: -20; }
+    to {
+      stroke-dashoffset: -20;
+    }
   }
 
   @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-12px); }
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
   }
 
   @keyframes scan {
-    0%   { top: 0; opacity: 0; }
-    10%  { opacity: 1; }
-    90%  { opacity: 1; }
-    100% { top: 100%; opacity: 0; }
+    0% {
+      top: 0;
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      top: 100%;
+      opacity: 0;
+    }
   }
 
   @keyframes orbit {
-    to { transform: rotate(360deg); }
+    to {
+      transform: rotate(360deg);
+    }
   }
 
   @keyframes orbit-counter {
-    to { transform: rotate(-360deg); }
+    to {
+      transform: rotate(-360deg);
+    }
   }
 
   @keyframes fade-up {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   @keyframes glow {
-    0%, 100% { opacity: 0.65; }
-    50%      { opacity: 1; }
+    0%,
+    100% {
+      opacity: 0.65;
+    }
+    50% {
+      opacity: 1;
+    }
   }
 
   @keyframes fade-in {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 
   @keyframes fade-in-right {
-      from {
-        opacity: 0;
-        transform: translateX(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
+    from {
+      opacity: 0;
+      transform: translateX(30px);
     }
-
-
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
 
   @keyframes flow-spin {
-    from { transform: translate3d(-50%, -50%, 0) rotate(0deg); }
-    to   { transform: translate3d(-50%, -50%, 0) rotate(360deg); }
+    from {
+      transform: translate3d(-50%, -50%, 0) rotate(0deg);
+    }
+    to {
+      transform: translate3d(-50%, -50%, 0) rotate(360deg);
+    }
   }
 
   @keyframes marquee {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
 }
 
@@ -383,7 +439,7 @@
     margin-inline-start: 0.25rem;
     border-radius: 9999px;
     background-color: var(--color-accent);
-    vertical-align:end;
+    vertical-align: end;
   }
 }
 
@@ -416,8 +472,6 @@
 /* career banner */
 
 /* AI spotlight animations are defined in @theme. */
-
-
 
 @utility container {
   margin-inline: auto;
@@ -456,7 +510,7 @@
   h5,
   h6 {
     /* font-family: var(--font-heading); */
-   font-family: var(--font-display);
+    font-family: var(--font-display);
     font-weight: 600;
     letter-spacing: -0.035em;
     line-height: 1;

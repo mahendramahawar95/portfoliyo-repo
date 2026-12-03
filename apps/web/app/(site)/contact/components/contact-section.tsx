@@ -9,6 +9,7 @@ import { LinkedInIcon } from "../../../../components/icons/LinkedInIcon";
 import { FacebookIcon } from "../../../../components/icons/FacebookIcon";
 import { TwitterIcon } from "../../../../components/icons/TwitterIcon";
 import { InstagramIcon } from "../../../../components/icons/InstagramIcon";
+import { Button } from "../../../../../../packages/ui/src/components/button/Button";
 
 type FieldName =
   "firstName" | "lastName" | "company" | "phone" | "email" | "message";
@@ -150,6 +151,7 @@ export function ContactSection({
 }: ContactSectionProps) {
   const [values, setValues] = useState<ContactValues>(emptyValues);
   const [status, setStatus] = useState<Status>("idle");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (
     event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -174,6 +176,13 @@ export function ContactSection({
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setStatus("sending");
+
+    setIsSubmitting(true);
+
+    // TODO: wire this up to your real registration endpoint.
+    await new Promise((resolve) => setTimeout(resolve, 800));
+
+    setIsSubmitting(false);
     try {
       await send(values);
       setValues(emptyValues);
@@ -296,17 +305,19 @@ export function ContactSection({
                 ))}
 
                 <div className="flex flex-wrap items-center gap-md sm:col-span-2">
-                  <button
+                  <Button
                     type="submit"
-                    disabled={status === "sending"}
-                    className="group inline-flex items-center gap-2 rounded-button bg-primary px-6 py-3 text-small font-semibold text-background transition duration-300 ease-smooth hover:-translate-y-1 hover:shadow-md disabled:pointer-events-none disabled:opacity-60"
+                    variant={"primary"}
+                    className="text-white group"
+                    isLoading={isSubmitting}
+                    loadingText="Sending..."
                   >
-                    {status === "sending" ? "Sending..." : "Let's Talk"}
+                    Let's Talk
                     <ArrowRight
-                      className="size-3 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+                      className="size-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
                       aria-hidden="true"
                     />
-                  </button>
+                  </Button>
 
                   {status === "sent" && (
                     <p

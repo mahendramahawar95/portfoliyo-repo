@@ -130,11 +130,11 @@ export function CareersBanner({
             <div className="flex flex-wrap items-center gap-sm">
               <Button variant={"primary"} className="text-background">
                 {primaryCta.label}
-                <ArrowRight className="size-icon" aria-hidden="true" />
+                <ArrowRight className="size-4" aria-hidden="true" />
               </Button>
               <Button variant={"primary"} className="text-background">
                 {secondaryCta.label}
-                <ArrowRight className="size-icon" aria-hidden="true" />
+                <ArrowRight className="size-4" aria-hidden="true" />
               </Button>
             </div>
           </div>
@@ -143,7 +143,7 @@ export function CareersBanner({
           <div
             aria-hidden="true"
             style={{ animationDelay: "150ms" }}
-            className="relative mx-auto aspect-square w-full  animate-fade-up"
+            className="relative mx-auto aspect-square w-full  animate-fade-up overflow-hidden"
           >
             <span className="pointer-events-none absolute -top-4 -inset-e-6 z-0 size-48 rounded-full bg-radial-[circle] from-trust-blue/16 to-transparent to-70% blur-[2px]" />
             <span className="pointer-events-none absolute -inset-s-6 bottom-0 z-0 size-40 rounded-full bg-radial-[circle] from-trust-orange/16 to-transparent to-70% blur-[2px]" />

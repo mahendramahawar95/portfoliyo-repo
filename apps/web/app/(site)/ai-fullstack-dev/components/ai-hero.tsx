@@ -118,11 +118,11 @@ export function AiHero({
                   className="text-background  w-full sm:w-fit"
                 >
                   Explore capabilities
-                  <ArrowRight className="size-icon" aria-hidden="true" />
+                  <ArrowRight className="size-4" aria-hidden="true" />
                 </Button>
                 <a className="flex gap-2 w-full sm:w-fit " href="/coontact">
                   Talk to an engineer
-                  <ArrowRight className="size-icon" aria-hidden="true" />
+                  <ArrowRight className="size-4" aria-hidden="true" />
                 </a>
               </div>
             </div>

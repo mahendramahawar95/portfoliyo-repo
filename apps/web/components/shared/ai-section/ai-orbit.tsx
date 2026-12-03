@@ -69,7 +69,7 @@ export default function AiOrbitSection({
           key={signal.label}
           style={{ animationDelay: `${-i * 1.8}s` }}
           className={cn(
-            "absolute flex min-w-30 p-4 animate-float flex-col gap-0.4 rounded-cap border border-sky-glow/22 bg-ink-950/72 px-3.4 py-2.8 shadow-signal backdrop-blur-[10px]",
+            "absolute flex min-w-30 p-4 animate-float flex-col rounded-lg border border-sky-glow/22 bg-ink-950/72 shadow-signal backdrop-blur-[10px]",
             signal.position,
           )}
         >

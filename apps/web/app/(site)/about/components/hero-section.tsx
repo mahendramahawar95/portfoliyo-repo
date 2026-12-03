@@ -33,14 +33,14 @@ export default function HeroSection() {
                 className="text-background sm:w-fit w-full"
               >
                 Discus a project
-                <ArrowRight className="size-icon" aria-hidden="true" />
+                <ArrowRight className="size-4" aria-hidden="true" />
               </Button>
               <Button
                 variant={"primary"}
                 className="text-background sm:w-fit w-full"
               >
                 View our services
-                <ArrowRight className="size-icon" aria-hidden="true" />
+                <ArrowRight className="size-4" aria-hidden="true" />
               </Button>
             </div>
             <div

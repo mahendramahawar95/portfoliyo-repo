@@ -151,7 +151,7 @@ export function IndustriesSection({
   cta = (
     <Button variant="primary" className="text-background">
       Get in Touch
-      <ArrowRight className="size-icon" aria-hidden="true" />
+      <ArrowRight className="size-4" aria-hidden="true" />
     </Button>
   ),
   className,
