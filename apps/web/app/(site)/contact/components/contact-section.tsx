@@ -17,7 +17,6 @@ export type ContactValues = Record<FieldName, string>;
 export interface ContactDetail {
   label: string;
   value: string;
-  /** Makes the value a link, for example "mailto:hello@example.com". */
   href?: string;
 }
 

@@ -28,7 +28,6 @@ interface FieldConfig {
 export interface ContactDetail {
   label: string;
   value: string;
-  /** Makes the value a link, for example "mailto:hello@example.com". */
   href?: string;
 }
 
