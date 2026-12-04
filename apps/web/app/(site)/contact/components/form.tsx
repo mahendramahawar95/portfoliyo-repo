@@ -6,13 +6,11 @@ import type { ChangeEvent, FormEvent, ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@repo/ui/lib/cn";
 import { Button } from "../../../../../../packages/ui/src/components/button/Button";
-import { contactSchema } from "@/lib/contact-schema";
 
 type FieldName =
   "firstName" | "lastName" | "company" | "phone" | "email" | "message";
 
 export type ContactValues = Record<FieldName, string>;
-type FieldErrors = Partial<Record<FieldName, string>>;
 
 interface FieldConfig {
   name: FieldName;
@@ -63,14 +61,12 @@ const fields: FieldConfig[] = [
     name: "lastName",
     label: "Last Name",
     autoComplete: "family-name",
-    required: true,
     half: true,
   },
   {
     name: "company",
     label: "Company",
     autoComplete: "organization",
-    required: true,
     half: true,
   },
   {
@@ -78,7 +74,6 @@ const fields: FieldConfig[] = [
     label: "Phone",
     type: "tel",
     autoComplete: "tel",
-    required: true,
     half: true,
   },
   {
@@ -100,21 +95,20 @@ const emptyValues: ContactValues = {
   message: "",
 };
 
+/** Sets the delay index used by the `stagger-item` utility. */
+
 const fieldClass =
   "w-full border-0 border-b border-ink-900/18 bg-transparent px-0 py-2 text-body text-foreground outline-none transition-colors duration-200 placeholder:text-ink-900/30 focus:border-trust-blue focus:shadow-[0_1px_0_0_var(--color-trust-blue)]";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
-
 export function ContactForm({
   formTitle = "Tell us about your project",
   formIntro = "Fill in the form and our team will get back to you shortly.",
   onSubmit,
-  endpoint = `${API_URL}/api/contact`,
+  endpoint = "/api/contact",
 }: ContactSectionProps) {
   const [values, setValues] = useState<ContactValues>(emptyValues);
-  const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -123,8 +117,6 @@ export function ContactForm({
   ) => {
     const { name, value } = event.target;
     setValues((current) => ({ ...current, [name]: value }));
-    // clear the error of the field being edited
-    setErrors((current) => ({ ...current, [name]: undefined }));
   };
 
   const send = async (data: ContactValues) => {
@@ -132,58 +124,30 @@ export function ContactForm({
       await onSubmit(data);
       return;
     }
-
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
-
-    if (!response.ok) {
-      // show field errors returned by the backend validation
-      const body = await response.json().catch(() => null);
-      if (response.status === 400 && Array.isArray(body?.errors)) {
-        const serverErrors: FieldErrors = {};
-        for (const item of body.errors as {
-          field: FieldName;
-          message: string;
-        }[]) {
-          serverErrors[item.field] = item.message;
-        }
-        setErrors(serverErrors);
-      }
-      throw new Error("Request failed");
-    }
+    if (!response.ok) throw new Error("Request failed");
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setStatus("idle");
-
-    // validate with zod
-    const result = contactSchema.safeParse(values);
-    if (!result.success) {
-      const fieldErrors: FieldErrors = {};
-      for (const issue of result.error.issues) {
-        const key = issue.path[0] as FieldName | undefined;
-        if (key && !fieldErrors[key]) fieldErrors[key] = issue.message;
-      }
-      setErrors(fieldErrors);
-      return;
-    }
-
-    setErrors({});
-    setIsSubmitting(true);
     setStatus("sending");
 
+    setIsSubmitting(true);
+
+    // TODO: wire this up to your real registration endpoint.
+    await new Promise((resolve) => setTimeout(resolve, 800));
+
+    setIsSubmitting(false);
     try {
-      await send(result.data);
+      await send(values);
       setValues(emptyValues);
       setStatus("sent");
     } catch {
       setStatus("error");
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
@@ -197,66 +161,43 @@ export function ContactForm({
           </h2>
           <p className="mb-lg text-lg text-content-secondary">{formIntro}</p>
 
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className="grid gap-lg sm:grid-cols-2"
-          >
-            {fields.map((field) => {
-              const error = errors[field.name];
-              const errorId = `${field.name}-error`;
-
-              return (
-                <div
-                  key={field.name}
-                  className={cn(!field.half && "sm:col-span-2")}
+          <form onSubmit={handleSubmit} className="grid gap-lg sm:grid-cols-2">
+            {fields.map((field) => (
+              <div
+                key={field.name}
+                className={cn(!field.half && "sm:col-span-2")}
+              >
+                <label
+                  htmlFor={field.name}
+                  className="mb-1 block text-xs font-semibold text-ink-900/60"
                 >
-                  <label
-                    htmlFor={field.name}
-                    className="mb-1 block text-xs font-semibold text-ink-900/60"
-                  >
-                    {field.label}
-                  </label>
+                  {field.label}
+                </label>
 
-                  {field.multiline ? (
-                    <textarea
-                      id={field.name}
-                      name={field.name}
-                      rows={4}
-                      aria-required={field.required}
-                      aria-invalid={!!error}
-                      aria-describedby={error ? errorId : undefined}
-                      value={values[field.name]}
-                      onChange={handleChange}
-                      className={cn(
-                        fieldClass,
-                        "resize-y",
-                        error && "border-danger",
-                      )}
-                    />
-                  ) : (
-                    <input
-                      id={field.name}
-                      name={field.name}
-                      type={field.type ?? "text"}
-                      autoComplete={field.autoComplete}
-                      aria-required={field.required}
-                      aria-invalid={!!error}
-                      aria-describedby={error ? errorId : undefined}
-                      value={values[field.name]}
-                      onChange={handleChange}
-                      className={cn(fieldClass, error && "border-danger")}
-                    />
-                  )}
-
-                  {error && (
-                    <p id={errorId} className="mt-1 text-xs text-danger">
-                      {error}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
+                {field.multiline ? (
+                  <textarea
+                    id={field.name}
+                    name={field.name}
+                    rows={4}
+                    required={field.required}
+                    value={values[field.name]}
+                    onChange={handleChange}
+                    className={cn(fieldClass, "resize-y")}
+                  />
+                ) : (
+                  <input
+                    id={field.name}
+                    name={field.name}
+                    type={field.type ?? "text"}
+                    autoComplete={field.autoComplete}
+                    required={field.required}
+                    value={values[field.name]}
+                    onChange={handleChange}
+                    className={fieldClass}
+                  />
+                )}
+              </div>
+            ))}
 
             <div className="flex flex-wrap items-center gap-md sm:col-span-2">
               <Button

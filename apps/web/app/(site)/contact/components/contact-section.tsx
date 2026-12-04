@@ -1,7 +1,7 @@
 "use client";
 
 // apps/web/components/sections/contact-section.tsx
-import type {  CSSProperties, ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@repo/ui/lib/cn";
 import { LinkedInIcon } from "../../../../components/icons/LinkedInIcon";
 import { FacebookIcon } from "../../../../components/icons/FacebookIcon";
@@ -39,7 +39,6 @@ export interface ContactSectionProps {
   endpoint?: string;
   className?: string;
 }
-
 
 const defaultDetails: ContactDetail[] = [
   {
@@ -82,9 +81,6 @@ export function ContactSection({
   socials = defaultSocials,
   className,
 }: ContactSectionProps) {
-
-
-
   return (
     <section
       aria-label="Contact details and enquiry form"
